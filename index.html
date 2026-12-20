@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="北京2026年7月3300套青年保障房的空间分布、租金与就业可达性观察。">
+<meta name="theme-color" content="#0b2446">
+<title>住进保障房，上班有多远？｜北京青年保障房</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css">
+<script defer src="assets/echarts.min.js"></script>
+<script type="module" src="assets/story.js"></script>
+<script type="module" src="assets/context-charts.js"></script>
+<script type="module" src="assets/metro.js"></script>
+<script defer src="assets/essay.js"></script>
+<script defer src="assets/citations.js"></script>
+<script defer src="assets/scenes.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body id="top">
+<!-- 原创地铁标识：「屋檐 × 车头」，一处定义，多处复用（视觉示意，非真实线路标识） -->
+<svg class="svg-symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-metro-front" viewBox="-16 -16 32 32">
+    <rect x="-15" y="-15" width="30" height="30" rx="10" fill="var(--night)"/>
+    <path d="M-8 1V-6Q0 -13 8 -6V1Z" fill="var(--window)"/>
+    <path d="M0 -9V1M-6 12L-3 8H3L6 12" fill="none" stroke="var(--night)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-5 11L-3 8H3L5 11" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="-5" cy="5" r="1.4" fill="#fff"/><circle cx="5" cy="5" r="1.4" fill="#fff"/>
+  </symbol>
+  <!-- 40平方米单身公寓俯视线稿：一处定义，左右复用，保证面积/布局/线条完全一致 -->
+  <symbol id="flatplan-40" viewBox="0 0 200 200">
+    <g fill="none" stroke="#2a3f5c" stroke-width="2" stroke-linejoin="round">
+      <rect x="3" y="3" width="194" height="194"/>
+      <path d="M56 3V70M3 70H56"/>
+      <path d="M56 132H3"/>
+    </g>
+    <!-- 卫生间：洗手池与马桶示意 -->
+    <circle cx="30" cy="34" r="9" fill="none" stroke="#647e9e" stroke-width="1.6"/>
+    <rect x="16" y="52" width="28" height="12" rx="4" fill="none" stroke="#647e9e" stroke-width="1.6"/>
+    <!-- 厨房：台面青绿块 + 水槽 -->
+    <rect x="7" y="136" width="42" height="12" fill="#287d79" opacity=".4"/>
+    <rect x="12" y="140" width="14" height="4" fill="#2a3f5c" opacity=".5"/>
+    <!-- 床：床品暖黄块 + 枕头 -->
+    <rect x="64" y="22" width="58" height="78" rx="2" fill="none" stroke="#2a3f5c" stroke-width="2"/>
+    <rect x="70" y="28" width="46" height="16" rx="2" fill="#f6c477" opacity=".55"/>
+    <path d="M64 62H122" stroke="#647e9e" stroke-width="1.2"/>
+    <!-- 书桌与椅子 -->
+    <rect x="140" y="22" width="44" height="15" fill="none" stroke="#2a3f5c" stroke-width="2"/>
+    <circle cx="162" cy="56" r="10" fill="none" stroke="#647e9e" stroke-width="1.8"/>
+    <!-- 衣柜：分隔线 -->
+    <rect x="144" y="92" width="40" height="58" fill="none" stroke="#2a3f5c" stroke-width="2"/>
+    <path d="M164 92V150" stroke="#647e9e" stroke-width="1.2"/>
+    <!-- 窗户：顶部开口，暖黄短线 -->
+    <path d="M86 3H116" stroke="#f6c477" stroke-width="5" stroke-linecap="round"/>
+    <!-- 入户门：右下开口与门扇弧 -->
+    <path d="M122 197H158" stroke="#f8f5ed" stroke-width="4"/>
+    <path d="M122 197A36 36 0 0 1 158 161" fill="none" stroke="#647e9e" stroke-width="1.2"/>
+  </symbol>
+  <!-- 章节隔断列车：视觉示意，非真实线路；一处定义，各时段复用。暖黄车窗贯穿全天。 -->
+  <symbol id="scene-train" viewBox="0 0 118 24">
+    <rect x="1" y="2" width="116" height="18" rx="6" fill="#243c56"/>
+    <rect x="9" y="6" width="14" height="8" rx="2" fill="#f6c477"/><rect x="27" y="6" width="14" height="8" rx="2" fill="#f6c477"/>
+    <rect x="45" y="6" width="14" height="8" rx="2" fill="#f6c477"/><rect x="63" y="6" width="14" height="8" rx="2" fill="#f6c477"/>
+    <rect x="81" y="6" width="14" height="8" rx="2" fill="#f6c477"/><rect x="99" y="6" width="10" height="8" rx="2" fill="#d87858"/>
+    <circle cx="24" cy="21.5" r="2.2" fill="#0b1a2f"/><circle cx="94" cy="21.5" r="2.2" fill="#0b1a2f"/>
+  </symbol>
+</svg>
+<a class="skip" href="#start-story">跳到正文</a>
+<header class="site-header" id="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#top"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 12.5 14 4l10 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11.7V24h15V11.7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="11" y="16" width="6" height="8" stroke="currentColor" stroke-width="1.7"/></svg>北京青年保障房</a>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters">章节目录</button>
+    <nav id="chapters" aria-label="章节目录">
+      <a href="#distribution">房源分布</a><a href="#rent">租金差异</a><a href="#subway">地铁接驳</a><a href="#commute">就业可达性</a><a href="#compare">项目对照</a><a href="#methods">研究说明</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 通勤线：阅读导航为视觉示意，非真实地铁线路；站点不对应真实地名 -->
+<aside class="metro-rail" id="metro-rail" aria-label="通勤线阅读导航，视觉示意，非真实地铁线路">
+  <div class="metro-rail__brand">
+    <span class="metro-rail__title">通勤线</span>
+    <span class="metro-rail__en">BEIJING</span>
+    <svg class="metro-rail__logo" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><use href="#icon-metro-front" x="-16" y="-16" width="32" height="32"/></svg>
+  </div>
+  <div class="metro-rail__line">
+    <ol class="metro-stations"></ol>
+    <span class="metro-train" aria-hidden="true"><svg viewBox="-16 -16 32 32"><use href="#icon-metro-front" x="-16" y="-16" width="32" height="32"/></svg></span>
+  </div>
+</aside>
+<div class="mobile-progress" aria-label="阅读进度">
+  <span class="mobile-progress__label"><b id="mobile-station-num">始发</b> <span id="mobile-station-name">在北京安家</span></span>
+  <span class="mobile-progress__bar" aria-hidden="true"></span>
+  <span class="mobile-progress__hint">通勤线 · 示意</span>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/commute-cover.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="hero-veil"></div>
+    <!-- 前景城市剪影：视觉示意，不是真实建筑物或统计地图 -->
+    <svg class="hero-skyline" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="building"><rect x="0" y="96" width="146" height="84"/><rect x="150" y="62" width="94" height="118"/><rect x="252" y="110" width="172" height="70"/><rect x="432" y="78" width="118" height="102"/><rect x="558" y="120" width="196" height="60"/><rect x="762" y="88" width="126" height="92"/><rect x="896" y="106" width="184" height="74"/><rect x="1088" y="70" width="102" height="110"/><rect x="1198" y="112" width="126" height="68"/><rect x="1332" y="84" width="108" height="96"/></g>
+      <g>
+        <rect class="win lit" x="18" y="110" width="7" height="9"/><rect class="win" x="36" y="110" width="7" height="9"/><rect class="win lit" x="60" y="110" width="7" height="9"/><rect class="win" x="96" y="132" width="7" height="9"/>
+        <rect class="win lit" x="166" y="80" width="7" height="9"/><rect class="win" x="190" y="80" width="7" height="9"/><rect class="win lit" x="166" y="104" width="7" height="9"/><rect class="win" x="214" y="128" width="7" height="9"/>
+        <rect class="win lit" x="272" y="126" width="7" height="9"/><rect class="win" x="300" y="126" width="7" height="9"/><rect class="win lit" x="380" y="126" width="7" height="9"/>
+        <rect class="win" x="450" y="94" width="7" height="9"/><rect class="win lit" x="476" y="94" width="7" height="9"/><rect class="win lit" x="450" y="120" width="7" height="9"/><rect class="win" x="508" y="146" width="7" height="9"/>
+        <rect class="win lit" x="580" y="136" width="7" height="9"/><rect class="win" x="612" y="136" width="7" height="9"/><rect class="win lit" x="690" y="136" width="7" height="9"/><rect class="win" x="724" y="156" width="7" height="9"/>
+        <rect class="win" x="780" y="104" width="7" height="9"/><rect class="win lit" x="806" y="104" width="7" height="9"/><rect class="win lit" x="856" y="132" width="7" height="9"/>
+        <rect class="win lit" x="916" y="122" width="7" height="9"/><rect class="win" x="950" y="122" width="7" height="9"/><rect class="win lit" x="1036" y="122" width="7" height="9"/>
+        <rect class="win lit" x="1104" y="88" width="7" height="9"/><rect class="win" x="1130" y="88" width="7" height="9"/><rect class="win lit" x="1104" y="114" width="7" height="9"/><rect class="win" x="1160" y="140" width="7" height="9"/>
+        <rect class="win" x="1214" y="128" width="7" height="9"/><rect class="win lit" x="1242" y="128" width="7" height="9"/><rect class="win lit" x="1348" y="100" width="7" height="9"/><rect class="win" x="1380" y="128" width="7" height="9"/>
+      </g>
+    </svg>
+    <div class="hero-rail-line"></div>
+    <!-- 列车为视觉示意，不对应真实线路 -->
+    <svg class="hero-train" viewBox="0 0 132 30" aria-hidden="true">
+      <rect x="1" y="3" width="130" height="23" rx="8" fill="#1b3452" stroke="#647e9e" stroke-width="1.2"/>
+      <rect x="9" y="8" width="17" height="9" rx="2" fill="#f6c477"/><rect x="31" y="8" width="17" height="9" rx="2" fill="#f6c477"/>
+      <rect x="53" y="8" width="17" height="9" rx="2" fill="#f6c477"/><rect x="75" y="8" width="17" height="9" rx="2" fill="#f6c477"/>
+      <rect x="97" y="8" width="17" height="9" rx="2" fill="#f6c477"/><rect x="119" y="8" width="8" height="9" rx="2" fill="#d87858"/>
+      <circle cx="20" cy="27" r="2.5" fill="#0b1a2f"/><circle cx="112" cy="27" r="2.5" fill="#0b1a2f"/>
+    </svg>
+  </div>
+  <div class="shell hero-shell">
+    <div class="hero-copy">
+      <p class="edition">数据新闻 / 北京 · 2026年7月</p>
+      <h1 id="title"><span class="title-line">住进保障房，</span><span class="title-line">上班<span class="title-accent">有多远？</span></span></h1>
+      <div class="hero-guide"><p>早上八点，关上家门。</p><p>一小时后，你能赶到哪里？</p></div>
+      <p class="subtitle">从北京3300套青年保障房出发，寻找租金与通勤之间的平衡。</p>
+      <p class="byline">第二组 · 王元佑、袁迪、张怡雯</p>
+      <p class="hero-credit">封面为下班途中的北京街区想象，AI 生成插图；前景楼宇剪影与列车为视觉示意，非真实建筑或线路。</p>
+      <a class="scroll-cue" href="#start-story"><span>向下滚动，开始这段通勤</span><svg viewBox="0 0 15 20" fill="none" aria-hidden="true"><path d="M7.5 1v16M2 12l5.5 5.5L13 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+  <dl class="shell facts-grid" aria-label="7月配租规模">
+    <div><dt><strong data-count="3300" data-display="3,300">3,300</strong><span>套</span></dt><dd>本批次房源</dd></div>
+    <div><dt><strong data-count="69">69</strong><span>个</span></dt><dd>住房项目</dd></div>
+    <div><dt><strong data-count="14">14</strong><span>个</span></dt><dd>覆盖地区，含经开区</dd></div>
+  </dl>
+</section>
+<article class="shell story" id="start-story">
+  <div class="standfirst prose">
+    <p class="lead-question">如果每个月能拿出<span class="nw">2340元</span>租房，你愿意花多长时间去上班？</p>
+    <p>在北京2026年7月面向近五届毕业生及青年人才推出的<span class="nw">3300套</span>专项配租房源中，假设早上8点出门，乘坐公共交通，希望在一小时内赶到公司——</p>
+    <p>在望京上班，有<strong><span class="nw">107套</span></strong>房源符合这两个条件。</p>
+    <p>而在国贸和中关村，符合条件且能够确认的房源，<strong><span class="nw">一套也没有</span></strong>。</p>
+    <p>如果愿意把单程通勤时间再延长半小时，答案又会发生怎样的变化？</p>
+    <p>我们整理了这批房源涉及的<span class="nw">69个</span>住房项目，结合公告租金、房源面积、地铁骑行距离及<span class="nw">207组</span>公共交通路线查询记录，试着回答一个刚刚来到北京工作的年轻人可能面对的问题：</p>
+    <p class="lead-close">在预算有限的情况下，住在哪里，才能兼顾房租与通勤？</p>
+    <p class="standfirst-note">注：月租按项目面积区间中点估算，通勤时间为指定工作日早高峰公共交通路线规划结果。三个就业地点分别统计。</p>
+  </div>
+
+  <section id="commute-context" class="chapter">
+    <div class="prose">
+      <p class="station-mark"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">始发站</span><span class="station-mark__sep">/</span><span class="station-mark__name">在北京安家</span></p>
+      <h2 class="chapter-title chapter-title--long" id="commute-context-title"><span class="nw">在北京</span>，有多少人<span class="nw">上班</span>要花<span class="nw">一个小时</span>以上？</h2>
+      <p class="chapter-lead">一小时，究竟是一段多长的通勤？</p>
+      <p class="chapter-lead">对于一些人而言，它意味着一次地铁换乘、一段步行和一趟公交。而在北京，单程通勤达到一小时，已经是不少上班族的日常。</p>
+    </div>
+    <div class="chart-block">
+      <figure class="figure news-chart" aria-labelledby="commute-fig-title">
+        <div class="figure-heading"><h3 class="figure-title" id="commute-fig-title">北京与全国45个主要城市平均通勤情况对比</h3></div>
+        <p class="chart-note">2024年中心城区通勤人口数据，比较北京与全国45个主要城市的平均水平；下方为单程平均通勤时间。</p>
+        <div class="dots-comparison" aria-label="2024年单程通勤时间对比">
+          <div class="dots-group">
+            <h3>北京</h3>
+            <p class="dots-rate"><strong>29<span>%</span></strong></p>
+            <div class="dot-grid" data-lit="29" aria-hidden="true"></div>
+          </div>
+          <div class="dots-group">
+            <h3>全国45个主要城市平均</h3>
+            <p class="dots-rate"><strong>12<span>%</span></strong></p>
+            <div class="dot-grid" data-lit="12" aria-hidden="true"></div>
+          </div>
+          <div class="dots-average">单程平均通勤时间 <strong>47<small>分钟</small></strong></div>
+          <div class="dots-average">单程平均通勤时间 <strong>35<small>分钟</small></strong></div>
+        </div>
+        <p class="figure-key"><i class="dot-key" aria-hidden="true"></i> 每个圆点代表1个百分点，蓝色部分表示单程通勤60分钟以上的占比。</p>
+        <figcaption class="figure-credit">
+          <p><strong>数据来源</strong> 中国城市规划设计研究院等<a href="https://renqi.map.baidu.com/reports/landing?id=189" target="_blank" rel="noopener">《2025年中国主要城市通勤监测报告》</a>，第17—20页。</p>
+          <p><strong>统计说明</strong> 数据反映2024年中心城区通勤人口的通勤特征，比较北京与全国45个主要监测城市的平均水平。这些数据提供城市通勤背景。本批保障房承租人的实际通勤情况尚无调查数据。</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="after-chart">2024年，北京中心城区通勤人口中，<strong>29%</strong>的人单程通勤需要60分钟及以上，接近每10人中就有3人。这一比例比全国45个主要城市的平均水平高出17个百分点。</p>
+      <p class="after-chart">即便只看平均值，北京的单程通勤时间也达到47分钟，比45个主要城市的平均水平多出12分钟。</p>
+      <p class="after-chart">对于刚刚开始独立生活的年轻人来说，寻找一套租金合适的住房，也意味着要考虑每天往返于住所和工作地点之间的距离。</p>
+    </div>
+    <div class="prose">
+      <div class="lit-text">
+        <p>因此，评价一批保障房，除了看它提供了多少套住房，还需要<strong>看看这些住房建在了哪里</strong>。</p>
+        <p>在一项针对北京保障性住房空间布局的研究中，Chen等学者将保障房的区位选择纳入评价框架，关注住房与城市其他功能之间的空间联系。<sup class="citation"><a href="#reference-1" id="cite-ref-1" aria-label="查看参考文献1" data-tip="Chen, Zhang & Lu (2015)，Urban Studies">[1]</a></sup></p>
+        <p>一套住房所处的位置，也在一定程度上影响着居住者前往工作地点、使用公共交通和获取日常公共服务的便利程度。</p>
+      </div>
+    </div>
+    <div class="stop-transition">
+      <p class="key">在这座城市里，家应该安在哪里？</p>
+    </div>
+    <!-- 清晨城市隔断：视觉示意，非真实线路；点击或键盘聚焦可前往下一章 -->
+    <a class="scene-break" data-scene="dawn" href="#distribution" aria-label="清晨城市，列车驶向下一章：房源分布">
+      <svg class="sb-art" viewBox="0 0 1040 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="sb-orb" cx="884" cy="88" r="26"/>
+        <g class="sb-cloud"><ellipse cx="250" cy="34" rx="58" ry="10"/><ellipse cx="700" cy="26" rx="74" ry="9"/></g>
+        <g class="sb-building"><rect x="40" y="66" width="86" height="54"/><rect x="126" y="54" width="70" height="66"/><rect x="196" y="72" width="112" height="48"/><rect x="320" y="60" width="78" height="60"/><rect x="410" y="76" width="130" height="44"/><rect x="556" y="58" width="90" height="62"/><rect x="660" y="70" width="120" height="50"/><rect x="800" y="62" width="96" height="58"/><rect x="910" y="74" width="130" height="46"/></g>
+        <g class="sb-window"><rect x="146" y="66" width="7" height="9"/><rect x="176" y="88" width="7" height="9"/><rect x="336" y="72" width="7" height="9"/><rect x="576" y="70" width="7" height="9"/><rect x="820" y="74" width="7" height="9"/><rect x="936" y="86" width="7" height="9"/></g>
+      </svg>
+      <span class="sb-rail" aria-hidden="true"></span>
+      <svg class="sb-train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+    </a>
+  </section>
+
+  <section id="distribution" class="chapter">
+    <div class="prose">
+      <p class="station-mark"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">01</span><span class="station-mark__sep">/</span><span class="station-mark__name">房源分布</span></p>
+      <h2 class="chapter-title">近七成房源，集中在这三个区</h2>
+      <p class="chapter-lead">摊开北京地图，这<span class="nw">3300套</span>房源分布在14个地区，却并没有均匀地散落在城市各处。</p>
+      <p class="chapter-lead">有的地区，十几个住房项目连成一片；有的地区，在这份配租清单上甚至找不到一个项目。</p>
+    </div>
+    <div class="chart-block">
+      <figure class="figure">
+        <div class="figure-heading"><h3 class="figure-title">北京青年专项配租房源空间分布</h3><a href="https://datawrapper.dwcdn.net/GePo5/7/" target="_blank" rel="noopener">打开原地图</a></div>
+        <p class="chart-note">2026年7月专项配租房源。圆点大小表示房源套数，颜色表示估算月租金。</p>
+        <iframe id="housing-map" title="Datawrapper 北京青年保障房分布交互地图" src="https://datawrapper.dwcdn.net/GePo5/7/" height="660" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="figure-key">悬停或点按圆点查看项目明细。</p>
+        <figcaption class="figure-credit"><p><strong>数据来源</strong> 小组发布的<a href="data/datawrapper-GePo5-v7.csv" download>Datawrapper 地图第7版数据</a>及<a href="data/original/北京青年配租69项目全量数据.csv" download>2026年7月房源原始表</a>。</p><p><strong>统计说明</strong> 月租金额由公告租金单价乘以面积区间中点估算。原地图内的公告链接指向5月批次，本图点位与套数已按7月表核对。</p></figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="after-chart">丰台区提供了880套房源，朝阳区800套，房山区562套。三个区合计<strong><span class="nw">2242套</span></strong>，占本批全部房源的<strong><span class="nw">67.9%</span></strong>。</p>
+      <p class="after-chart after-chart--point">不过，地图上最密集的地方，未必是提供住房最多的地方。</p>
+      <p class="after-chart">房山区共有20个项目，是本批项目数量最多的地区，但房源总量仍少于丰台和朝阳。一个地区有多少处保障房，与它能够提供多少套住房，是两个不同的问题。</p>
+    </div>
+  </section>
+
+  <section id="jobs-and-housing" class="chapter">
+    <div class="prose">
+      <h3 class="chapter-title" id="jobs-housing-title">工作和<span class="nw">保障房</span>，集中在同样的地方吗？</h3>
+      <p class="chapter-lead">但选一个地方住下来，还要看看工作在哪里。</p>
+      <p class="chapter-lead">如果把北京各地区的从业人员分布与这批保障房的分布放在一起，会发现两张城市地图并不完全重合。</p>
+    </div>
+    <div class="chart-block">
+      <figure class="figure news-chart" aria-labelledby="jobs-housing-fig-title">
+      <div class="figure-heading"><h3 class="figure-title" id="jobs-housing-fig-title">北京各地区就业人口占比与专项配租房源占比对比</h3></div>
+      <p class="chart-note">左侧为2023年末第二、第三产业法人单位从业人员占比，右侧为2026年7月房源套数占比；两侧年份与统计对象不同，仅作空间分布对照。</p>
+      <div id="district-mirror" class="district-mirror" aria-describedby="mirror-instructions">
+        <div class="mirror-axis mirror-columns" aria-hidden="true">
+          <div class="mirror-axis-side mirror-axis-jobs">
+            <strong>从业人员占比</strong>
+            <div class="mirror-ticks"><span>30%</span><span>20%</span><span>10%</span><span>0%</span></div>
+          </div>
+          <span class="mirror-district">地区</span>
+          <div class="mirror-axis-side mirror-axis-housing">
+            <strong>房源套数占比</strong>
+            <div class="mirror-ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+          </div>
+        </div>
+        <div id="mirror-rows"><p class="chart-note" role="status">正在读取7月房源与分区就业数据。</p></div>
+      </div>
+      <p class="figure-key" id="mirror-instructions"><span><i class="mirror-key jobs-key" aria-hidden="true"></i>2023年末就业</span><span><i class="mirror-key housing-key" aria-hidden="true"></i>2026年7月房源</span><span>悬停、点按或用键盘聚焦地区可查看套数与占比。</span></p>
+      <figcaption class="figure-credit">
+        <p><strong>数据来源</strong> ① 北京市统计局、北京市第五次全国经济普查领导小组办公室<a href="https://tjj.beijing.gov.cn/zxfbu/202503/P020250313413828494860.pdf" target="_blank" rel="noopener">《北京市第五次全国经济普查公报（第七号）——分区域基本情况》</a>，2025年3月13日，表2。② <a href="data/original/北京青年配租69项目全量数据.csv" download>2026年7月北京青年专项配租房源信息表（CSV）</a>，由本组清洗、整理与统计。</p>
+        <p><strong>统计说明</strong> 就业占比为2023年末各地区第二、第三产业法人单位从业人员占全市同类从业人员的比重，沿用官方公布值。房源占比为2026年7月各地区专项配租套数占本批3300套的比重。两项指标的年份、统计对象及分母不同，比较限于空间分布。比例差无法估算住房缺口或证明实际职住错配。</p>
+        <p><strong>补充说明</strong> 分地区就业数据不包括铁路运输业，分区加总不等于全市合计。经开区房源按7月原表单列，就业侧标为“口径待核”。</p>
+      </figcaption>
+      <details class="data-details"><summary>查看统计口径与数据处理说明</summary><p>7月原表按经开区单列，经济普查数据按亦庄新城及其核心区统计，两者边界对应关系尚未完全对齐，相关分区比较仅作空间分布参考。两项指标的年份、统计对象及分母不同；比例差无法估算住房缺口或证明实际职住错配。</p></details>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="after-chart">朝阳区集中了全市19.8%的第二、第三产业法人单位从业人员，同时提供了本批24.2%的房源。无论是就业还是本批住房供给，朝阳都占据着较大的比重。</p>
+      <p class="after-chart">海淀区则呈现出另一种情况。这里的从业人员占比达到18.2%，位居全市第二，但在此次专项配租清单中，没有一套房源位于海淀。</p>
+      <p class="after-chart">另一边，房山区的从业人员占比为3.2%，本批房源占比却达到17.0%。</p>
+      <p class="after-chart">对于工作地点已经确定的毕业生来说，即使能够在其他地区找到合适的住房，接下来仍要面对一个具体的问题：从那里出发，到公司需要多久？</p>
+    </div>
+    <div class="stop-transition">
+      <p>知道房子在哪里，只是选房的第一步。</p>
+      <p class="key">接下来，还要看看自己能否负担得起。</p>
+    </div>
+    <!-- 上午城市隔断：视觉示意，非真实线路 -->
+    <a class="scene-break" data-scene="morning" href="#rent" aria-label="上午城市，列车驶向下一章：租金差异">
+      <svg class="sb-art" viewBox="0 0 1040 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="sb-orb" cx="150" cy="40" r="20"/>
+        <g class="sb-cloud"><ellipse cx="430" cy="30" rx="66" ry="11"/><ellipse cx="820" cy="24" rx="52" ry="9"/></g>
+        <g class="sb-building"><rect x="0" y="62" width="118" height="58"/><rect x="128" y="46" width="84" height="74"/><rect x="224" y="70" width="96" height="50"/><rect x="332" y="34" width="72" height="86"/><rect x="416" y="64" width="140" height="56"/><rect x="568" y="48" width="92" height="72"/><rect x="672" y="72" width="128" height="48"/><rect x="812" y="40" width="80" height="80"/><rect x="904" y="66" width="136" height="54"/></g>
+      </svg>
+      <span class="sb-rail" aria-hidden="true"></span>
+      <svg class="sb-train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+    </a>
+  </section>
+
+  <section id="rent" class="chapter">
+    <div class="prose">
+      <p class="station-mark"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">02</span><span class="station-mark__sep">/</span><span class="station-mark__name">租金差异</span></p>
+      <h2 class="chapter-title">同样一平方米，租金能差多少？</h2>
+      <p class="chapter-lead">每个月要交多少房租，既取决于房子有多大，也取决于每平方米的租金是多少。</p>
+      <p class="chapter-lead">为了比较不同地区的租金水平，我们先暂时放下面积差异，只看每平方米的公告租金单价。</p>
+    </div>
+    <div class="chart-block">
+      <figure class="figure">
+        <div class="figure-heading"><h3 class="figure-title">北京各地区保障房平均公告租金单价</h3><a href="charts/ranking.html" target="_blank" rel="noopener">打开原图</a></div>
+        <p class="chart-note">按<span class="nw">房源套数</span>加权计算，单位：元／平方米·月。点按条形查看各地区数值，原图支持切换着色与中位数参考线。<span class="mobile-hint">窄屏可左右滑动查看完整图表。</span></p>
+        <div class="chart-scroll" tabindex="0" aria-label="各地区租金排名图，窄屏可横向滑动">
+          <iframe class="original-chart ranking" src="charts/ranking.html" title="北京各地区保障房平均公告租金单价排名图" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+        </div>
+        <figcaption class="figure-credit"><p><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表，小组整理计算；<a href="data/original/北京青年配租69项目全量数据.csv" download>下载房源原始表</a>。</p><p><strong>统计说明</strong> 将区内各项目的公告租金单价按房源套数加权平均，单位为元／平方米·月。</p></figcaption>
+        <details class="data-details"><summary>查看各地区数据表</summary><div id="rent-table" class="table-wrap"></div></details>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="after-chart">在本批房源中，石景山区的加权平均公告租金单价最高，每平方米每月约72元；平谷区最低，为16.9元。前者约为后者的<strong>4.3倍</strong>。</p>
+    </div>
+    <!-- 场景一：同样的40平方米——编辑型轻量对照，两幅完全相同的住宅俯视线稿 -->
+    <figure class="sqm-scene" id="sqm-scene" aria-labelledby="sqm-scene-title">
+      <div class="figure-heading">
+        <h3 class="figure-title" id="sqm-scene-title">同样的40平方米</h3>
+        <p class="sqm-scene__lede">如果面积相同，两个地区的月租会相差多少？</p>
+      </div>
+      <div class="sqm-scene__grid">
+        <div class="sqm-side">
+          <p class="sqm-side__district">石景山区</p>
+          <p class="sqm-side__unit">72.0元／平方米·月</p>
+          <svg class="sqm-side__plan" viewBox="0 0 200 200" role="img" aria-label="40平方米单身公寓俯视线稿，含床、书桌、衣柜、厨房、卫生间与窗户"><use href="#flatplan-40" width="200" height="200"/></svg>
+          <p class="sqm-side__label">估算月租</p>
+          <p class="sqm-side__rent"><strong>2,880</strong><span>元</span></p>
+        </div>
+        <div class="sqm-side">
+          <p class="sqm-side__district">平谷区</p>
+          <p class="sqm-side__unit">16.9元／平方米·月</p>
+          <svg class="sqm-side__plan" viewBox="0 0 200 200" role="img" aria-label="与左侧完全相同的40平方米单身公寓俯视线稿"><use href="#flatplan-40" width="200" height="200"/></svg>
+          <p class="sqm-side__label">估算月租</p>
+          <p class="sqm-side__rent"><strong>676</strong><span>元</span></p>
+        </div>
+      </div>
+      <p class="sqm-scene__diff"><span>每个月，相差约</span><strong class="sqm-scene__number"><span class="nw">2,204</span><small> 元</small></strong></p>
+      <figcaption class="research-note">以上为假设住房面积均为40平方米，按照本批房源各地区套数加权平均公告单价进行的情景换算。户型仅为示意，不代表实际配租房源。石景山区本批仅有一个项目进入统计。</figcaption>
+    </figure>
+    <div class="stop-transition">
+      <p>租金的差异，除了与房子所在的地区有关，还会不会与每天出门要走的那段路有关？</p>
+      <p class="key">比如，离地铁站有多远。</p>
+    </div>
+    <!-- 正午城市隔断：视觉示意，非真实线路 -->
+    <a class="scene-break" data-scene="noon" href="#subway" aria-label="正午城市，列车驶向下一章：地铁距离">
+      <svg class="sb-art" viewBox="0 0 1040 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="sb-orb" cx="520" cy="30" r="24"/>
+        <g class="sb-cloud"><ellipse cx="200" cy="36" rx="58" ry="9"/><ellipse cx="860" cy="32" rx="68" ry="10"/></g>
+        <g class="sb-building"><rect x="20" y="58" width="100" height="62"/><rect x="130" y="42" width="76" height="78"/><rect x="216" y="66" width="120" height="54"/><rect x="346" y="30" width="88" height="90"/><rect x="444" y="60" width="150" height="60"/><rect x="604" y="44" width="94" height="76"/><rect x="708" y="68" width="130" height="52"/><rect x="848" y="36" width="84" height="84"/><rect x="942" y="62" width="98" height="58"/></g>
+      </svg>
+      <span class="sb-rail" aria-hidden="true"></span>
+      <svg class="sb-train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+    </a>
+  </section>
+
+  <section id="subway" class="chapter">
+    <div class="prose">
+      <p class="station-mark"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">03—04</span><span class="station-mark__sep">/</span><span class="station-mark__name">地铁接驳</span></p>
+      <h2 class="chapter-title">离地铁越近，房租就越贵吗？</h2>
+      <p class="chapter-lead">打开租房软件，距离地铁站多远，往往是人们首先关注的信息之一。</p>
+      <p class="chapter-lead">如果两套房子条件相近，一套出门不久就能到地铁站，另一套还需要骑行几公里，你是否愿意为前者多付一些房租？</p>
+      <div class="lit-text">
+        <p>不过，住房周围的交通、商业、教育等公共服务条件，通常也会随着所在区域的不同而发生变化。</p>
+        <p>申犁帆等学者以北京为例开展的研究发现，住房租金与<strong>就业可达性、区位条件以及轨道站点可达性</strong>存在关联。不同公共服务设施与住房租金之间的关系，也可能<strong class="nw">因城市区位而异</strong>。<sup class="citation"><a href="#reference-2" id="cite-ref-2" aria-label="查看参考文献2" data-tip="申犁帆等 (2023)，中国土地科学">[2]</a></sup></p>
+        <p>另一项针对北京租房群体的研究，则进一步考察了不同层级的公共服务供给与租房群体居住分异之间的联系。<sup class="citation"><a href="#reference-3" id="cite-ref-3" aria-label="查看参考文献3" data-tip="申犁帆等 (2024)，地理科学进展">[3]</a></sup></p>
+        <p><strong>那么，这种关联，在北京此次青年专项配租房源中是否同样存在？</strong></p>
+        <p class="research-note research-note--rule">上述研究讨论的是城市住房租赁市场；本批房源为青年专项配租住房，租金形成机制与承租人群不同，相关结论不能直接套用。下文呈现的是本批房源样本内的统计关联，不代表因果影响。</p>
+      </div>
+    </div>
+    <div class="chart-block">
+      <figure class="figure" aria-labelledby="subway-figure">
+      <div class="figure-heading"><h3 class="figure-title" id="subway-figure">地铁骑行距离与公告租金单价的关系</h3></div>
+      <p class="chart-note">横轴为到最近运营地铁站的骑行距离（公里），纵轴为公告租金单价（元／平方米·月），气泡大小代表房源套数。<span class="mobile-hint">窄屏可左右滑动查看完整图表。</span></p>
+      <div class="tabs" role="tablist" aria-label="地铁接驳图表视图">
+        <button id="tab-mono" role="tab" aria-selected="true" aria-controls="panel-mono">总体关系</button>
+        <button id="tab-district" role="tab" aria-selected="false" aria-controls="panel-district" tabindex="-1">按行政区着色</button>
+      </div>
+      <div id="panel-mono" role="tabpanel" aria-labelledby="tab-mono">
+        <div class="panel-note"><span><strong>总体关系</strong>。点按气泡查看项目详情，可在原图中开启或关闭趋势线。</span><a href="charts/mono.html" target="_blank" rel="noopener">打开单色原图</a></div>
+        <div class="chart-scroll" tabindex="0" aria-label="原版单色气泡图，窄屏可横向滑动">
+          <iframe class="original-chart mono" src="charts/mono.html" title="原版单色租金与骑行距离气泡图" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+        </div>
+      </div>
+      <div id="panel-district" role="tabpanel" aria-labelledby="tab-district" hidden>
+        <div class="panel-note"><span><strong>按行政区着色</strong>。点击图例中的行政区名称，可单独查看该地区的项目分布。</span><a href="charts/district.html" target="_blank" rel="noopener">打开分区原图</a></div>
+        <div class="chart-scroll" tabindex="0" aria-label="原版分区气泡图，窄屏可横向滑动">
+          <iframe class="original-chart district" data-src="charts/district.html" title="原版分区着色的租金与骑行距离气泡图" sandbox="allow-scripts allow-downloads"></iframe>
+        </div>
+      </div>
+      <figcaption class="figure-credit"><p><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表、小组采集的地铁骑行距离数据；<a href="data/original/最新-北京青年配租69项目_地铁距离完善表%20副本%202.xlsx" download>下载房源与距离数据表</a>。</p><p><strong>统计说明</strong> 两种视图均基于64条项目记录绘制。延庆、密云、怀柔合计5个项目标记为“区内未通地铁站”，未进入气泡图。按项目的一元线性拟合 R² 约为0.19，描述样本内关联，不代表因果关系。</p></figcaption>
+      </figure>
+    </div>
+    <p class="interaction-hint" id="subway-hint" data-view="mono">这些距离相近、租金不同的项目，分别位于哪里？<button type="button" id="hint-switch-view">按行政区查看 →</button></p>
+    <div class="prose analysis-mono" id="analysis-mono">
+      <p class="after-chart">从左向右看，随着到最近运营地铁站的骑行距离增加，项目的公告租金单价整体呈下降趋势。</p>
+      <p class="after-chart">在纳入分析的64个项目中，两者的皮尔逊相关系数约为<strong>−0.43</strong>，呈负相关。</p>
+      <p class="after-chart">但再把目光移到图的左侧，会发现，即使同样距离地铁站不到或约一公里，气泡在纵向上的分布仍然很分散。离地铁近的房子，租金并不都处在同一水平。</p>
+      <p class="after-chart">仅凭到地铁站的距离，还很难判断一套房子的租金。</p>
+    </div>
+    <div class="prose analysis-district" id="analysis-district" hidden>
+      <p class="after-chart">给气泡标上所在地区后，可以发现，原本混在一起的项目，开始呈现出不同的租金分布。</p>
+      <p class="after-chart">同样是接近地铁站的住房，有些项目处在图表上方，有些则落在中下部。即使骑行距离接近，住房所在的区域、项目本身的条件和租金标准仍可能不同。</p>
+      <p class="after-chart">以同在朝阳区的燕保·北焦家园和燕保·平乐园家园为例，两者到最近运营地铁站的骑行距离分别为<strong><span class="nw">0.89公里</span>和<span class="nw">1公里</span></strong>，公告租金单价却分别为每平方米每月<strong><span class="nw">60元</span>和<span class="nw">97.7元</span></strong>。</p>
+      <p class="after-chart">即使把所在行政区和地铁距离都考虑进去，租金差异仍然存在。</p>
+    </div>
+
+    <div class="prose">
+      <p class="chapter-lead">不过，从家门口到地铁站，只是一天通勤的开始。</p>
+      <p class="chapter-lead">到了地铁站之后，还要等车、换乘、出站，再走到办公楼。即使住在地铁旁，也不一定能很快到达公司。</p>
+      <p class="lit-question">那么，一套租金更低的住房，是否也意味着更低的生活成本？</p>
+      <div class="lit-text">
+        <p>早在2011年，郑思齐、刘可婧和孙伟增就曾以北京为例，提出<strong>“住房与交通综合可支付性指数”</strong>，将住房成本与交通成本放在一起考察。<sup class="citation"><a href="#reference-4" id="cite-ref-4" aria-label="查看参考文献4" data-tip="郑思齐、刘可婧、孙伟增 (2011)，北京大学—林肯研究院">[4]</a></sup></p>
+        <p>对于每天需要往返于住所和工作地点之间的年轻人来说，一套住房的代价，一部分体现在每个月的租金里，另一部分则体现在每天花在路上的时间里。</p>
+      </div>
+    </div>
+
+    <!-- 「两笔账」理论思路编辑插图：原创扁平线性 SVG，非统计数据图表，无编号。视觉示意。 -->
+    <figure class="two-ledgers" id="two-ledgers" aria-labelledby="two-ledgers-title">
+      <div class="figure-heading"><h3 class="figure-title" id="two-ledgers-title">选一套房，要算两笔账</h3></div>
+      <div class="two-ledgers__scene">
+        <div class="ledger-labels">
+          <div class="ledger ledger--home">
+            <p class="ledger__name">住房这笔账</p>
+            <p class="ledger__q">每个月，要付多少钱？</p>
+            <p class="ledger__hint">估算月租</p>
+          </div>
+          <div class="ledger ledger--commute">
+            <p class="ledger__name">通勤这笔账</p>
+            <p class="ledger__q">每一天，要花多久？</p>
+            <p class="ledger__hint">预计通勤时间</p>
+          </div>
+        </div>
+        <svg class="ledger-art" viewBox="0 0 1040 224" role="img" aria-label="编辑插图：左侧住宅楼与右侧地铁列车由一条轨道连接，分别代表住房成本与通勤时间两笔账">
+          <!-- 轨道：一条连续线贯穿住宅楼与地铁列车 -->
+          <line class="ledger-rail" x1="48" y1="207" x2="992" y2="207" pathLength="1"/>
+          <line class="ledger-rail ledger-rail--far" x1="48" y1="213" x2="992" y2="213" pathLength="1"/>
+          <g class="ledger-sleeper">
+            <line x1="120" y1="206" x2="120" y2="214"/><line x1="200" y1="206" x2="200" y2="214"/>
+            <line x1="280" y1="206" x2="280" y2="214"/><line x1="360" y1="206" x2="360" y2="214"/>
+            <line x1="440" y1="206" x2="440" y2="214"/><line x1="520" y1="206" x2="520" y2="214"/>
+            <line x1="600" y1="206" x2="600" y2="214"/><line x1="680" y1="206" x2="680" y2="214"/>
+            <line x1="760" y1="206" x2="760" y2="214"/><line x1="840" y1="206" x2="840" y2="214"/>
+            <line x1="920" y1="206" x2="920" y2="214"/>
+          </g>
+          <!-- 左侧：北京城市住宅楼，暖黄窗 -->
+          <g class="ledger-building">
+            <rect x="78" y="86" width="172" height="120" rx="2"/>
+            <rect x="70" y="78" width="188" height="9" rx="2"/>
+          </g>
+          <rect class="ledger-building-edge" x="78" y="86" width="172" height="120" rx="2"/>
+          <g>
+            <rect class="ledger-win lit" x="98" y="102" width="20" height="24" style="animation-delay:.05s"/>
+            <rect class="ledger-win" x="140" y="102" width="20" height="24"/>
+            <rect class="ledger-win lit" x="182" y="102" width="20" height="24" style="animation-delay:.24s"/>
+            <rect class="ledger-win" x="98" y="138" width="20" height="24"/>
+            <rect class="ledger-win lit" x="140" y="138" width="20" height="24" style="animation-delay:.14s"/>
+            <rect class="ledger-win" x="182" y="138" width="20" height="24"/>
+            <rect class="ledger-win lit" x="98" y="174" width="20" height="24" style="animation-delay:.34s"/>
+            <rect class="ledger-win" x="140" y="174" width="20" height="24"/>
+            <rect class="ledger-win lit" x="182" y="174" width="20" height="24" style="animation-delay:.2s"/>
+          </g>
+          <!-- 右侧：写字楼轮廓与时钟，提示目的地与时间 -->
+          <g class="ledger-office">
+            <rect x="900" y="96" width="86" height="110" rx="2"/>
+            <line x1="943" y1="96" x2="943" y2="206"/>
+          </g>
+          <g>
+            <rect class="ledger-office-win" x="912" y="110" width="20" height="14"/>
+            <rect class="ledger-office-win" x="954" y="110" width="20" height="14"/>
+            <rect class="ledger-office-win" x="912" y="136" width="20" height="14"/>
+            <rect class="ledger-office-win" x="954" y="136" width="20" height="14"/>
+            <rect class="ledger-office-win" x="912" y="162" width="20" height="14"/>
+            <rect class="ledger-office-win" x="954" y="162" width="20" height="14"/>
+          </g>
+          <circle class="ledger-clock" cx="943" cy="58" r="26"/>
+          <line class="ledger-clock-hand" x1="943" y1="58" x2="943" y2="42"/>
+          <line class="ledger-clock-hand" x1="943" y1="58" x2="956" y2="65"/>
+          <!-- 地铁列车：车身藏蓝、车窗暖黄、青绿细线 -->
+          <g class="ledger-train">
+            <rect class="ledger-train-body" x="470" y="146" width="350" height="58" rx="12"/>
+            <line class="ledger-train-line" x1="482" y1="152" x2="808" y2="152"/>
+            <g>
+              <rect class="ledger-train-win" x="488" y="162" width="34" height="22" rx="3"/>
+              <rect class="ledger-train-win" x="532" y="162" width="34" height="22" rx="3"/>
+              <rect class="ledger-train-win" x="576" y="162" width="34" height="22" rx="3"/>
+              <rect class="ledger-train-win" x="620" y="162" width="34" height="22" rx="3"/>
+              <rect class="ledger-train-win" x="664" y="162" width="34" height="22" rx="3"/>
+              <rect class="ledger-train-win" x="708" y="162" width="34" height="22" rx="3"/>
+              <rect class="ledger-train-win" x="752" y="162" width="34" height="22" rx="3"/>
+            </g>
+            <circle class="ledger-wheel" cx="530" cy="205" r="7"/>
+            <circle class="ledger-wheel" cx="760" cy="205" r="7"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="research-note">本文借鉴住房与交通综合成本的研究视角，分别观察估算月租与预计通勤时间，未对个人收入、实际交通支出及综合可支付性指数进行测算。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 全文唯一一次沉浸式转场：傍晚，从地铁距离转向真实通勤时间；视觉示意，非真实线路 -->
+  <a class="interlude" data-scene="dusk" href="#commute" aria-label="傍晚城市转场，列车驶向下一章：就业可达性">
+    <div class="interlude-veil" aria-hidden="true">
+      <circle class="sb-orb" cx="1160" cy="92" r="34"/>
+      <svg class="lines" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice">
+        <g class="building"><rect x="0" y="66" width="120" height="74"/><rect x="132" y="40" width="82" height="100"/><rect x="226" y="78" width="150" height="62"/><rect x="392" y="52" width="104" height="88"/><rect x="512" y="88" width="170" height="52"/><rect x="700" y="46" width="96" height="94"/><rect x="812" y="72" width="158" height="68"/><rect x="986" y="34" width="92" height="106"/><rect x="1094" y="82" width="138" height="58"/><rect x="1248" y="56" width="94" height="84"/><rect x="1358" y="88" width="82" height="52"/></g>
+        <g><rect class="win" x="18" y="82" width="6" height="8"/><rect class="win" x="150" y="56" width="6" height="8"/><rect class="win" x="248" y="94" width="6" height="8"/><rect class="win" x="410" y="68" width="6" height="8"/><rect class="win" x="530" y="104" width="6" height="8"/><rect class="win" x="720" y="62" width="6" height="8"/><rect class="win" x="840" y="88" width="6" height="8"/><rect class="win" x="1004" y="50" width="6" height="8"/><rect class="win" x="1110" y="98" width="6" height="8"/><rect class="win" x="1264" y="72" width="6" height="8"/></g>
+      </svg>
+      <div class="rail-line"></div>
+      <svg class="train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+    </div>
+    <div class="interlude-inner">
+      <p class="lead">离<span class="nw">地铁站</span>很近，<br>就意味着<span class="accent">离公司很近</span>吗？</p>
+      <p class="note">从家门口到<span class="nw">地铁站</span>，只是一天通勤的开始。<br>等车、换乘、步行，以及穿越大半座城市的时间，都还没有被计算进去。</p>
+    </div>
+  </a>
+
+  <section id="commute" class="chapter chapter-commute">
+    <div class="prose">
+      <p class="station-mark"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">05</span><span class="station-mark__sep">/</span><span class="station-mark__name">就业可达性</span></p>
+      <h2 class="chapter-title">一小时，能到哪里？</h2>
+      <div class="lit-text">
+        <p>在城市研究中，衡量居住地与就业机会之间的交通联系，有一个常用的概念——<strong>就业可达性</strong>。</p>
+        <p>它关注的是，从居住地出发，人们能够在一定的时间或交通成本限制下接触到多少就业机会。已有针对北京的研究，也曾从地铁和公交出行的角度，考察不同居住区位的就业可达性。<sup class="citation"><a href="#reference-5" id="cite-ref-5" aria-label="查看参考文献5" data-tip="Zhang & Man (2015)，Urban Rail Transit">[5]</a></sup></p>
+        <p class="research-note research-note--rule">本文测算的是房源到指定就业目的地的潜在公共交通可达性，不代表实际承租人的通勤时间，也不代表其实际获得的就业机会。</p>
+        <p>这一次，我们不再只看房子离地铁站有多远，而是把目的地直接设在办公楼门口。</p>
+        <p>从本批<strong>69个住房项目</strong>出发，分别前往<strong>国贸大厦A座、中关村SOHO和望京SOHO塔三</strong>。假设在同一个工作日早上8点出门，乘坐公共交通，有多少套房子能够让人按时抵达？</p>
+        <p>我们把单程通勤时间分别限定在60分钟和90分钟，再加入不同的月租预算，看看还剩下多少选择。</p>
+      </div>
+    </div>
+    <div class="chart-block">
+<figure class="figure">
+<div class="figure-heading"><h3 class="figure-title">不同租金预算与通勤时限下的可达房源数量</h3></div>
+<p class="chart-note">每组依次为国贸、中关村、望京。悬停或点按条形查看套数，小屏可左右滑动查看两个时限。</p>
+<div class="od-scroll" tabindex="0"><iframe class="od reachable" src="charts/reachable.html" title="不同月租预算下，60和90分钟内可达房源套数" loading="lazy" sandbox="allow-scripts"></iframe></div>
+<details class="data-details"><summary>查看全部套数，含零值</summary><div class="table-wrap"><table><thead><tr><th>单程上限</th><th>月租上限（元）</th><th>国贸</th><th>中关村</th><th>望京</th></tr></thead><tbody><tr><th>60分钟</th><td>1700</td><td>0</td><td>0</td><td>50</td></tr><tr><th>60分钟</th><td>2340</td><td>0</td><td>0</td><td>107</td></tr><tr><th>60分钟</th><td>3140</td><td>345</td><td>0</td><td>155</td></tr><tr><th>60分钟</th><td>不限</td><td>644</td><td>21</td><td>155</td></tr><tr><th>90分钟</th><td>1700</td><td>50</td><td>60</td><td>130</td></tr><tr><th>90分钟</th><td>2340</td><td>1007</td><td>752</td><td>263</td></tr><tr><th>90分钟</th><td>3140</td><td>1754</td><td>1038</td><td>746</td></tr><tr><th>90分钟</th><td>不限</td><td>2148</td><td>1548</td><td>1045</td></tr></tbody></table></div></details>
+<figcaption class="figure-credit"><p><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表、腾讯地图公共交通路线规划 API，第二组整理。<a href="data/original/commute.csv" download>下载207条路线清洗表（CSV）</a></p><p><strong>统计说明</strong> 2026年12月15日查询，设定12月16日早8点出发，公交、地铁及必要步行接驳取合规方案中的最短预计时间。目的地为国贸大厦A座、中关村SOHO、望京SOHO塔三。月租按面积区间中点估算，等于上限也计入。三个目的地分别统计，同一套房可能多次出现，不能跨目的地相加。</p></figcaption>
+      </figure>
+    </div>
+    <div class="prose citylit-intro">
+      <p class="after-chart">现在，可以回答开头的那个问题了。</p>
+      <p class="after-chart">假设你的工作地点在国贸，每月可以拿出<span class="nw">2340元</span>租房。</p>
+      <p class="after-chart citylit-intro__question">如果愿意在上班路上多留半小时，会发生什么？</p>
+    </div>
+    <!-- 场景二：半小时，能点亮多少扇窗？——全文唯一深色交互视觉高潮 -->
+    <section class="citylit" id="citylit" aria-labelledby="citylit-title" data-state="60">
+      <div class="citylit__head">
+        <h3 class="citylit__title" id="citylit-title">半小时，能点亮多少扇窗？</h3>
+        <p class="citylit__cond">
+          <span>工作地点：<strong>国贸大厦A座</strong></span>
+          <span>估算月租：<strong>不超过2340元</strong></span>
+          <span>出行方式：<strong>公共交通</strong></span>
+        </p>
+      </div>
+      <div class="citylit__scene" role="img" aria-label="傍晚城市住宅插画：切换60分钟与90分钟，观察代表可达房源的窗户点亮">
+        <svg class="citylit__art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- 夜空渐变 -->
+          <defs>
+            <linearGradient id="citylit-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14273e"/><stop offset="1" stop-color="#294966"/>
+            </linearGradient>
+            <!-- 最后一个窗格：部分填充，代表剩余7套（不满10套） -->
+            <linearGradient id="citylit-partial" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f4c77d"/><stop offset="0.7" stop-color="#f4c77d"/><stop offset="0.7" stop-color="#344b60"/><stop offset="1" stop-color="#344b60"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="1200" height="420" fill="url(#citylit-sky)"/>
+          <!-- 远景建筑群 -->
+          <g class="citylit__far">
+            <rect x="20" y="170" width="150" height="215"/><rect x="180" y="205" width="120" height="180"/>
+            <rect x="300" y="150" width="170" height="235"/><rect x="470" y="195" width="130" height="190"/>
+            <rect x="620" y="165" width="160" height="220"/><rect x="800" y="200" width="140" height="185"/>
+            <rect x="960" y="158" width="170" height="227"/><rect x="1120" y="200" width="80" height="185"/>
+          </g>
+          <!-- 中景建筑群 -->
+          <g class="citylit__mid">
+            <rect x="0" y="238" width="200" height="147"/><rect x="230" y="262" width="175" height="123"/>
+            <rect x="445" y="222" width="215" height="163"/><rect x="700" y="250" width="185" height="135"/>
+            <rect x="930" y="232" width="180" height="153"/><rect x="1135" y="266" width="65" height="119"/>
+          </g>
+          <!-- 近景建筑群 -->
+          <g class="citylit__near">
+            <rect x="40" y="300" width="230" height="120"/><rect x="330" y="318" width="200" height="102"/>
+            <rect x="600" y="292" width="250" height="128"/><rect x="920" y="312" width="230" height="108"/>
+          </g>
+          <!-- 屋顶细节：天线、水箱 -->
+          <g class="citylit__roof">
+            <path d="M70 170v-22m-8 8h16"/><path d="M360 150v-18m-7 7h14"/>
+            <path d="M1000 158v-20m-8 7h16"/><rect x="250" y="196" width="18" height="9"/>
+          </g>
+          <!-- 窗户由 JS 按 10套/扇 精确生成，插入到此组 -->
+          <g class="citylit__wins" id="citylit-wins"></g>
+          <!-- 城市轨道：轻微起伏 -->
+          <path class="citylit__rail" d="M0 396 Q300 388 600 396 T1200 394" fill="none"/>
+        </svg>
+        <!-- 中央数字：静态保证无 JS 也可读 -->
+        <div class="citylit__readout" aria-live="polite">
+          <p class="citylit__limit" id="citylit-limit">单程通勤不超过60分钟</p>
+          <p class="citylit__count"><span class="citylit__num" id="citylit-num">0</span><span class="citylit__unit"> 套</span></p>
+          <p class="citylit__sub">符合预算且已确认可达的房源</p>
+        </div>
+        <!-- 小型地铁列车：切换时沿轨道驶入 -->
+        <svg class="citylit__train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+      </div>
+      <!-- 两档时间切换：地铁线路视觉 -->
+      <div class="citylit__control">
+        <div class="citylit__switch" role="group" aria-label="通勤时限切换">
+          <span class="citylit__line" aria-hidden="true"></span>
+          <button type="button" class="citylit__stop is-active" id="citylit-60" aria-pressed="true"><span class="citylit__dot" aria-hidden="true"></span>60分钟</button>
+          <button type="button" class="citylit__stop" id="citylit-90" aria-pressed="false"><span class="citylit__dot" aria-hidden="true"></span>90分钟</button>
+        </div>
+        <button type="button" class="citylit__go" id="citylit-go">再给通勤半小时 →</button>
+      </div>
+      <div class="citylit__legend">
+        <p>每个完整亮窗代表10套房源，最后一个窗格表示剩余7套。建筑及灯光为视觉示意，不对应实际项目位置与楼栋。</p>
+        <p class="citylit__source">数据来源：2026年7月北京青年专项配租房源信息表、<a href="data/original/commute.csv" download>207条公共交通路线清洗表（CSV）</a>。以指定工作日早8点出发的规划时间统计；国贸方向有24套房源路线耗时未知，未计入已确认可达数量。</p>
+      </div>
+    </section>
+    <div class="prose citylit-after">
+      <p class="after-chart">房子没有增加，租金也没有改变。</p>
+      <p class="after-chart after-chart--point">改变的，只是能够接受的通勤时间。</p>
+      <p class="after-chart">这半小时带来的变化，也并不只发生在国贸。</p>
+    </div>
+    <div class="citylit-compare">
+      <p class="citylit-compare__title">同样多留半小时</p>
+      <p class="citylit-compare__sub">估算月租不超过2340元</p>
+      <table class="citylit-compare__table">
+        <thead><tr><th scope="col">目的地</th><th scope="col">60分钟以内</th><th scope="col">90分钟以内</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">国贸</th><td>0套</td><td class="is-high"><span class="nw">1007套</span></td></tr>
+          <tr><th scope="row">中关村</th><td>0套</td><td><span class="nw">752套</span></td></tr>
+          <tr><th scope="row">望京</th><td class="is-high"><span class="nw">107套</span></td><td>263套</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose citylit-after">
+      <p class="after-chart">把通勤限定在一小时以内，三个目的地中，只有望京还有已确认符合条件的房源。</p>
+      <p class="after-chart">将时限放宽到一个半小时，国贸却成为三个目的地中选择最多的一个。</p>
+      <p class="after-chart">多出来的半小时，<strong>改变了三个就业目的地之间的排序</strong>。</p>
+    </div>
+    <div class="prose">
+      <p class="chapter-lead">不过，通勤并不会只发生在60分钟和90分钟这两个刻度上。</p>
+      <p class="chapter-lead">如果把时间一点点往后推，哪些时段能够带来更多的住房选择？</p>
+    </div>
+    <div class="chart-block">
+<figure class="figure commute-figure">
+<div class="figure-heading"><h3 class="figure-title">不同通勤时限下的累计可达房源占比</h3></div>
+<p class="chart-note">横轴为允许的单程通勤时间，纵轴为符合租金与通勤条件的房源占本批3300套房源的比例。切换月租预算，可比较不同目的地的变化。每5分钟统计一次，读数以采样点为准。</p>
+<div class="od-scroll" tabindex="0"><iframe class="od cumulative" src="charts/cumulative.html" title="三处就业目的地的累计通勤可达房源占比" loading="lazy" sandbox="allow-scripts"></iframe></div>
+<figcaption class="figure-credit"><p><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表、腾讯地图公共交通路线规划 API，第二组整理。<a href="data/original/commute.csv" download>下载207条路线清洗表（CSV）</a></p><p><strong>统计说明</strong> 2026年12月15日查询，设定12月16日早8点出发，公交、地铁及必要步行接驳取合规方案中的最短预计时间。目的地为国贸大厦A座、中关村SOHO、望京SOHO塔三。分母始终为3300套。207个组合中206个有预计耗时，远山嘉园到国贸未返回合规方案，涉及24套，耗时未知，国贸线仅计已确认符合条件的房源。规划耗时不代表承租人的实际通勤时间。</p></figcaption>
+<details class="data-details" id="precision"><summary>按精确租金四分位数筛选，查看各分钟节点与路线覆盖</summary><p>以下工具独立筛选。上图使用整数预算，这里沿用按套数加权的月租四分位数，临界房源可能有所不同。</p>
+      <div class="figure-heading"><h3 class="figure-title">自定义租金预算下的累计可达房源占比</h3></div>
+      <p class="chart-note">横轴为预计耗时上限（分钟），纵轴为满足预算与该耗时上限的套数占全部3300套的比例。</p>
+      <div class="budget-controls">
+        <label for="budget">估算月租预算上限（元／月）</label>
+        <select id="budget" disabled><option value="">不限预算</option></select>
+        <p id="budget-result" class="budget-result" aria-live="polite">不限预算 · 69个项目，3,300套房源</p>
+      </div>
+      <div class="route-legend" aria-label="目的地颜色">
+        <span><i></i>国贸</span><span><i></i>中关村</span><span><i></i>望京</span>
+      </div>
+      <div class="commute-plot">
+        <div id="commute-chart" aria-label="公共交通预计耗时累计分布折线图"></div>
+        <p id="route-empty" class="empty-state" role="status">正在读取路线</p>
+      </div>
+      <p id="route-summary" class="route-summary" aria-live="polite">正在核对路线覆盖情况。</p>
+      <details id="route-details" class="data-details" hidden><summary>查看当前预算下的路线覆盖与累计套数</summary><div id="route-table" class="table-wrap"></div><div id="curve-table" class="table-wrap"></div></details>
+<p class="figure-credit"><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表、腾讯地图公共交通路线规划 API，第二组整理。<a href="data/original/commute.csv" download>下载207条路线清洗表（CSV）</a> 精确预算采用地图表估算月租，4个项目与路线表相差0.01元，不影响上述整数预算分组。</p></details>
+    </figure>
+    </div>
+    <div class="prose">
+      <p class="chart-scope">先看不限月租的情景。</p>
+      <p class="after-chart">读这张图时，可以特别留意曲线上升较快的部分。线段越陡，意味着在这段时间内，有越多房源进入可选择的范围。</p>
+      <p class="after-chart">不设月租上限时，一小时以内能够到达<span class="nw">中关村</span>的房源只有<strong><span class="nw">21套</span></strong>，占全部房源的0.6%。将时限放宽至90分钟，这一数字增加到<strong><span class="nw">1548套</span></strong>，占比达到46.9%。</p>
+      <p class="after-chart">同样是多留半小时，前往中关村新增了1527套符合条件的房源，前往国贸新增1504套，前往望京则新增890套。</p>
+      <p class="after-chart">多花同样长的通勤时间，在不同的工作地点，能够换来的住房选择并不相同。</p>
+    </div>
+    <div class="stop-transition">
+      <p>可选择的房源变多了，但多花在路上的时间，也需要由自己承担。</p>
+      <p class="key">如果是你，会怎么选？</p>
+    </div>
+    <!-- 蓝调时刻城市隔断：视觉示意，非真实线路 -->
+    <a class="scene-break" data-scene="bluehour" href="#compare" aria-label="蓝调时刻城市，列车驶向下一章：项目对照">
+      <svg class="sb-art" viewBox="0 0 1040 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="sb-building"><rect x="30" y="46" width="92" height="74"/><rect x="132" y="28" width="78" height="92"/><rect x="220" y="58" width="116" height="62"/><rect x="346" y="20" width="94" height="100"/><rect x="450" y="52" width="146" height="68"/><rect x="606" y="34" width="90" height="86"/><rect x="706" y="60" width="132" height="60"/><rect x="848" y="26" width="86" height="94"/><rect x="944" y="54" width="96" height="66"/></g>
+        <g class="sb-window"><rect x="152" y="44" width="7" height="9"/><rect x="180" y="70" width="7" height="9"/><rect x="366" y="36" width="7" height="9"/><rect x="398" y="62" width="7" height="9"/><rect x="480" y="68" width="7" height="9"/><rect x="626" y="50" width="7" height="9"/><rect x="870" y="42" width="7" height="9"/><rect x="972" y="70" width="7" height="9"/></g>
+      </svg>
+      <span class="sb-rail" aria-hidden="true"></span>
+      <svg class="sb-train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+    </a>
+  </section>
+
+  <section id="compare" class="chapter">
+    <div class="prose">
+      <p class="station-mark station-mark--transfer"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">换乘站</span><span class="station-mark__sep">/</span><span class="station-mark__name">项目对照</span></p>
+      <h2 class="chapter-title">租金更低的房子，要用更长的通勤来换吗？</h2>
+      <p class="chapter-lead">把目光从3300套房源缩小到具体的住房项目，租金与通勤之间的取舍会变得更加直观。</p>
+      <p class="chapter-lead">我们选取了本批估算月租最低的项目、朝阳区房源供应最多的项目，以及本批估算月租最高的项目，看看它们分别能够提供怎样的居住和出行条件。</p>
+    </div>
+    <div class="chart-block">
+      <figure class="figure comparison-figure">
+        <div class="figure-heading"><h3 class="figure-title">典型保障房项目的租金、房源供给与出行条件</h3></div>
+        <p class="chart-note">每个项目列出估算月租、套数、公告单价、面积中点、骑行距离，以及到三个就业目的地的公共交通预计耗时。</p>
+        <div id="comparison" class="comparison-grid" aria-live="polite"><p>正在读取项目数据。</p></div>
+        <figcaption class="figure-credit"><p><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表、小组采集的地铁骑行距离数据；<a href="data/datawrapper-GePo5-v7.csv" download>查看房源空间分布数据</a>，<a href="data/original/最新-北京青年配租69项目_地铁距离完善表%20副本%202.xlsx" download>下载房源与距离数据表</a>。路线来自腾讯地图，<a href="data/original/commute.csv" download>下载路线清洗表</a>。</p><p><strong>统计说明</strong> 估算月租以项目面积区间中点计算。公共交通时间为指定条件下的路线规划估计。</p></figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="after-chart">在密云区的燕保·喜悦家，估算月租约为689元，是本批房源中最低的。但即便前往三个目的地中耗时最短的望京，预计单程也需要<strong>135分钟</strong>。</p>
+      <p class="after-chart">相比之下，从朝阳区的燕保·平乐园家园出发，预计40分钟就能到达国贸。不过，其估算月租达到8602元左右。</p>
+      <p class="after-chart">位于朝阳区的燕保·北焦家园，则提供了另一种选择。估算月租约3140元，前往国贸预计需要55分钟，比平乐园家园多15分钟。</p>
+      <p class="after-chart">如果工作地点在国贸，在这两个项目之间，每月约<strong><span class="nw">5462元</span></strong>的估算租金差额，对应的是<span class="nw">15分钟</span>的预计单程通勤时间差。</p>
+      <p class="after-chart">当然，两处住房的面积和公告租金单价也不同。这笔差额不能简单理解为15分钟通勤时间的价格。</p>
+    </div>
+    <div class="prose">
+      <p class="chapter-lead">但租金更低，也不一定意味着要在路上花更多时间。</p>
+      <p class="chapter-lead">有时候，只是换一个上班地点，两个住房项目之间的优势就会发生变化。</p>
+    </div>
+    <div class="chart-block">
+      <figure class="figure comparison-figure" id="choose-homes">
+        <div class="figure-heading"><h3 class="figure-title">不同保障房项目的租金与通勤成本对比</h3></div>
+        <p class="chart-note">从69个项目中任选两处，再切换上班地点，比较每月租金、单程通勤和全年往返时间。蓝色代表项目 A，橙色代表项目 B。</p>
+        <iframe id="home-picker" title="自选两处房源，比较估算月租、单程及全年通勤时间" src="charts/compare.html" sandbox="allow-scripts" height="780" loading="lazy"></iframe>
+        <figcaption class="figure-credit">
+          <p><strong>数据来源</strong> 2026年7月北京青年专项配租房源信息表、腾讯地图公共交通路线规划 API。<a href="data/original/commute.csv" download>下载房源与路线清洗表（CSV）</a></p>
+          <p><strong>统计说明</strong> 月租按面积区间中点估算，差额先相减再取整。以2026年12月16日早8点出发的预计单程耗时为基准，假设往返用时相同、每月通勤22天，按12个月折算全年时间。每个工作日按8小时换算。未取得合规路线时不计算时间差。</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="after-chart">福兴雅苑每月的估算租金比稻田保租房低约<strong>605元</strong>。如果在望京上班，从福兴雅苑出发，单程还能少花15分钟。</p>
+    </div>
+    <!-- 场景三：15分钟，一年有多长？——轻量日历式时间换算，默认案例 -->
+    <figure class="timecal" id="timecal" aria-labelledby="timecal-title">
+      <div class="figure-heading"><h3 class="figure-title" id="timecal-title">15分钟，一年有多长？</h3></div>
+      <div class="timecal__intro">
+        <p>从福兴雅苑和稻田保租房出发，前往望京，两者预计单程通勤时间相差<span class="nw">15分钟</span>。</p>
+        <p>15分钟，似乎并不算长。</p>
+      </div>
+      <div class="timecal__body">
+        <div class="timecal__months" id="timecal-months" aria-hidden="true"></div>
+        <div class="timecal__result">
+          <p class="timecal__formula">每天往返多30分钟 × 每月22天 × 全年12个月</p>
+          <p class="timecal__total"><strong id="timecal-num">132</strong><span>小时</span></p>
+          <p class="timecal__equiv">约相当于<strong>17个</strong>8小时工作日</p>
+        </div>
+      </div>
+      <p class="timecal__legend">每个色块代表1个假设通勤日，往返时间差为30分钟。</p>
+      <figcaption class="research-note">默认案例：稻田保租房与福兴雅苑前往望京。假设每日往返耗时相同，每月通勤22天，全年按12个月计算；实际耗时及出勤天数因人而异。本图为情景换算示意，不对应2026年真实日期与星期，也不随上方比较器的当前选择变化。</figcaption>
+    </figure>
+    <div class="prose">
+      <p class="after-chart">然而，把上班地点换到中关村，情况便反了过来：从稻田保租房出发，预计单程反而能快5分钟。</p>
+      <p class="after-chart">房子没有变，租金没有变，改变的只是工作的地点。</p>
+    </div>
+    <div class="stop-transition">
+      <p>每个月的租金，可以在合同上找到。</p>
+      <p class="key">每一天花在路上的时间，却很少被写进租房的账单。</p>
+    </div>
+    <!-- 夜晚城市隔断：万家灯火，列车驶向住宅区，与封面呼应；视觉示意，非真实线路 -->
+    <a class="scene-break" data-scene="night" href="#methods" aria-label="夜晚城市，列车驶向终点：生活成本">
+      <svg class="sb-art" viewBox="0 0 1040 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="sb-building"><rect x="20" y="66" width="88" height="54"/><rect x="118" y="52" width="72" height="68"/><rect x="200" y="72" width="114" height="48"/><rect x="324" y="58" width="80" height="62"/><rect x="414" y="74" width="132" height="46"/><rect x="556" y="56" width="92" height="64"/><rect x="658" y="70" width="122" height="50"/><rect x="790" y="60" width="98" height="60"/><rect x="898" y="72" width="142" height="48"/></g>
+        <g class="sb-window"><rect x="36" y="78" width="7" height="9"/><rect x="60" y="78" width="7" height="9"/><rect x="134" y="64" width="7" height="9"/><rect x="160" y="88" width="7" height="9"/><rect x="220" y="84" width="7" height="9"/><rect x="252" y="84" width="7" height="9"/><rect x="340" y="70" width="7" height="9"/><rect x="430" y="86" width="7" height="9"/><rect x="462" y="86" width="7" height="9"/><rect x="572" y="68" width="7" height="9"/><rect x="674" y="82" width="7" height="9"/><rect x="706" y="82" width="7" height="9"/><rect x="806" y="72" width="7" height="9"/><rect x="914" y="84" width="7" height="9"/><rect x="946" y="84" width="7" height="9"/></g>
+      </svg>
+      <span class="sb-rail" aria-hidden="true"></span>
+      <svg class="sb-train" viewBox="0 0 118 24" aria-hidden="true"><use href="#scene-train"/></svg>
+    </a>
+  </section>
+
+  <section id="methods" class="chapter closing">
+    <!-- ===== 新闻叙事收束：从数据发现回到公共价值，再回到一个人 ===== -->
+    <div class="conclusion-block">
+      <div class="prose">
+        <div class="terminal-intro">
+          <p class="station-mark station-mark--terminal"><span class="station-mark__dot" aria-hidden="true"></span><span class="station-mark__num">终点站</span><span class="station-mark__sep">/</span><span class="station-mark__name">生活成本</span></p>
+          <h2 class="chapter-title"><span class="nw">一套房子，</span><span class="nw">离生活有多远？</span></h2>
+        </div>
+        <div class="terminal-answer">
+          <p>在北京，找到一套租金合适的房子，和找到一套方便上班的房子，有时是两件不同的事。</p>
+          <p>在这批3300套专项配租房源中，不限制租金时，预计一小时内能够到达国贸的房源有<strong>644套</strong>，到达望京的有<strong>155套</strong>，而到达中关村的只有<strong>21套</strong>。</p>
+          <p>当每月的租金预算进一步收紧至2340元，在已确认的路线中，三个目的地里只剩下望京还有符合条件的房源。</p>
+          <p class="terminal-summary">城市提供了多少套住房，与自己实际有多少选择，是两个不同的问题。</p>
+          <p class="research-note">上述时间及房源数量，为以2026年12月16日早8点出发、指定目的地（国贸大厦A座、中关村SOHO、望京SOHO塔三）的公共交通路线规划统计结果，属本批3300套青年专项配租房源样本内的规划估计，不代表全部北京保障房或实际承租人的平均通勤时间。</p>
+        </div>
+        <div class="terminal-public">
+          <p>保障性住房的意义，在于帮助人们以能够承担的成本，在一座城市安顿下来。</p>
+          <p>但一套住房的成本，除了每个月需要支付的租金，还包括为了抵达工作地点，每天需要付出的时间。</p>
+          <p>因此，当我们讨论保障房的建设与选址时，或许还可以多问几个问题。</p>
+          <p>从这里出发，能够在多长时间内到达主要就业区域？周边的公共交通能否满足早晚高峰的出行需求？那些租金相对较低的住房，能否同时提供便利的就业联系？</p>
+          <p>对于正在申请住房的年轻人来说，如果配租信息除了面积、户型和租金，还能够提供不同就业方向的通勤时间参考，他们或许也能在签下租赁合同之前，更完整地了解未来的生活。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 全文最后一个叙事场景：Homecoming / 回家 ===== -->
+    <figure class="homecoming" id="homecoming" aria-label="夜晚的城市住宅，一个人回到亮着灯的窗前">
+      <!-- 夜景插画：深蓝天际线、居民楼、街树、路灯、远处轨道与列车、零散暖窗、一扇重点亮窗 -->
+      <svg class="homecoming__art" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hc-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b1a2f"/><stop offset="1" stop-color="#142844"/>
+          </linearGradient>
+          <linearGradient id="hc-glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6c477" stop-opacity=".55"/><stop offset="1" stop-color="#f6c477" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- 天空 -->
+        <rect x="0" y="0" width="1200" height="520" fill="url(#hc-sky)"/>
+        <!-- 远处城市天际线 -->
+        <g class="hc-far" fill="#1d3352">
+          <rect x="640" y="196" width="70" height="150"/><rect x="716" y="168" width="54" height="178"/>
+          <rect x="776" y="210" width="92" height="136"/><rect x="874" y="182" width="62" height="164"/>
+          <rect x="942" y="204" width="104" height="142"/><rect x="1052" y="176" width="56" height="170"/>
+          <rect x="1114" y="212" width="86" height="134"/>
+        </g>
+        <!-- 远处地铁轨道与缓慢驶过的小列车 -->
+        <g class="hc-rail" aria-hidden="true">
+          <rect x="600" y="352" width="600" height="3" fill="#324a68"/>
+          <rect x="600" y="362" width="600" height="3" fill="#324a68"/>
+          <g class="hc-train">
+            <rect x="0" y="338" width="86" height="22" rx="6" fill="#243c56"/>
+            <rect x="9" y="343" width="11" height="9" rx="2" fill="#f6c477"/><rect x="24" y="343" width="11" height="9" rx="2" fill="#f6c477"/>
+            <rect x="39" y="343" width="11" height="9" rx="2" fill="#f6c477"/><rect x="54" y="343" width="11" height="9" rx="2" fill="#f6c477"/>
+            <rect x="69" y="343" width="9" height="9" rx="2" fill="#d87858"/>
+            <circle cx="20" cy="360" r="2.4" fill="#0b1a2f"/><circle cx="66" cy="360" r="2.4" fill="#0b1a2f"/>
+          </g>
+        </g>
+        <!-- 中景居民楼 -->
+        <g class="hc-mid" fill="#162a45">
+          <rect x="636" y="258" width="168" height="262"/>
+          <rect x="820" y="286" width="150" height="234"/>
+          <rect x="986" y="248" width="214" height="272"/>
+        </g>
+        <!-- 近景居民楼（左侧贯穿，文字区留白在上方） -->
+        <g class="hc-near" fill="#101f36">
+          <rect x="470" y="316" width="150" height="204"/>
+          <rect x="636" y="300" width="206" height="220"/>
+          <rect x="858" y="330" width="150" height="190"/>
+          <rect x="1024" y="306" width="176" height="214"/>
+        </g>
+        <!-- 零散暖黄窗户：静态写入，无 JS / 关闭动画时正常显示，动画仅作渐进增强 -->
+        <g class="hc-wins" id="homecoming-wins">
+          <rect class="hc-win" style="--i:0"  x="652" y="284" width="8" height="11"/>
+          <rect class="hc-win" style="--i:5"  x="700" y="284" width="8" height="11"/>
+          <rect class="hc-win" style="--i:11" x="748" y="316" width="8" height="11"/>
+          <rect class="hc-win" style="--i:3"  x="676" y="346" width="8" height="11"/>
+          <rect class="hc-win" style="--i:8"  x="836" y="312" width="8" height="11"/>
+          <rect class="hc-win" style="--i:14" x="884" y="312" width="8" height="11"/>
+          <rect class="hc-win" style="--i:6"  x="908" y="344" width="8" height="11"/>
+          <rect class="hc-win" style="--i:17" x="1004" y="276" width="8" height="11"/>
+          <rect class="hc-win" style="--i:2"  x="1052" y="276" width="8" height="11"/>
+          <rect class="hc-win" style="--i:12" x="1124" y="308" width="8" height="11"/>
+          <rect class="hc-win" style="--i:9"  x="1168" y="276" width="8" height="11"/>
+          <rect class="hc-win" style="--i:19" x="1148" y="340" width="8" height="11"/>
+          <rect class="hc-win" style="--i:7"  x="488" y="342" width="8" height="11"/>
+          <rect class="hc-win" style="--i:15" x="560" y="342" width="8" height="11"/>
+          <rect class="hc-win" style="--i:4"  x="512" y="374" width="8" height="11"/>
+          <rect class="hc-win" style="--i:13" x="654" y="328" width="8" height="11"/>
+          <rect class="hc-win" style="--i:10" x="726" y="328" width="8" height="11"/>
+          <rect class="hc-win" style="--i:18" x="778" y="360" width="8" height="11"/>
+          <rect class="hc-win" style="--i:1"  x="876" y="356" width="8" height="11"/>
+          <rect class="hc-win" style="--i:16" x="948" y="356" width="8" height="11"/>
+          <rect class="hc-win" style="--i:20" x="924" y="388" width="8" height="11"/>
+        </g>
+        <!-- 一扇比其他窗更亮的窗：全文最后视觉焦点；默认为亮，动画仅让它渐亮 -->
+        <g class="hc-focus">
+          <rect class="hc-focus-glow" x="1094" y="352" width="30" height="40" fill="url(#hc-glow)" opacity=".85"/>
+          <rect class="hc-focus-pane" x="1098" y="356" width="22" height="32" fill="#f6c477"/>
+          <path class="hc-focus-frame" d="M1109 356V388M1098 372H1120" stroke="#142844" stroke-width="1.6"/>
+        </g>
+        <!-- 近景生活细节：阳台、窗帘、盆栽、桌灯（低对比剪影，不覆盖文字） -->
+        <g class="hc-life" aria-hidden="true">
+          <rect x="690" y="446" width="96" height="4" fill="#2a3f5c"/>
+          <rect x="700" y="420" width="4" height="26" fill="#2a3f5c"/><rect x="772" y="420" width="4" height="26" fill="#2a3f5c"/>
+          <path d="M712 446q8-22 18 0M740 446q8-18 16 0" fill="none" stroke="#2f4a68" stroke-width="2"/>
+          <rect x="846" y="430" width="26" height="3" fill="#2a3f5c"/>
+          <rect x="856" y="408" width="6" height="22" fill="#2a3f5c"/>
+          <path d="M856 408q10-10 20 0z" fill="#f6c477" opacity=".45"/>
+          <rect x="1044" y="452" width="14" height="14" fill="#2a3f5c"/>
+          <path d="M1051 452q-12-16-4-26 12 4 4 26" fill="#2f4a68"/>
+        </g>
+        <!-- 街边树木与路灯 -->
+        <g class="hc-street" aria-hidden="true">
+          <rect x="560" y="404" width="6" height="116" fill="#0a1728"/><path d="M563 404q-34-46-6-78 28 32 6 78" fill="#132842"/>
+          <rect x="1190" y="410" width="6" height="110" fill="#0a1728"/><path d="M1193 410q-32-44-6-74 28 30 6 74" fill="#132842"/>
+          <rect x="612" y="356" width="4" height="164" fill="#0a1728"/>
+          <circle class="hc-lamp" cx="614" cy="352" r="6" fill="#f6c477" opacity=".75"/>
+          <ellipse cx="614" cy="352" rx="34" ry="26" fill="url(#hc-glow)" opacity=".35"/>
+        </g>
+        <!-- 街道地面 -->
+        <rect x="0" y="504" width="1200" height="16" fill="#081526"/>
+      </svg>
+
+      <div class="homecoming__text">
+        <div class="hc-group hc-group--echo">
+          <p>早上八点，我们从一扇家门出发，<br>计算着一个人需要多久才能到达公司。</p>
+          <p>而到了晚上，我们想知道的，<br>是他什么时候能够回到家。</p>
+        </div>
+        <div class="hc-group hc-group--wish">
+          <p>如果每天能早半小时回家，<br>或许可以从容地做一顿晚饭，<br>去楼下散散步，<br>或者，什么也不做。</p>
+        </div>
+        <p class="hc-core">那是属于自己的半小时。</p>
+      </div>
+
+      <!-- 全文最后一句 -->
+      <figcaption class="homecoming__lastline">
+        <p><span class="hc-last-first">一座城市为年轻人提供的安身之处，</span><br class="hc-last-br">也应该为他们留出<span class="nw"><em>生活的时间</em></span>。</p>
+      </figcaption>
+    </figure>
+    <div class="appendix" id="appendix">
+      <div class="appendix__bar">
+        <p class="appendix-title">研究说明与数据来源</p>
+        <p class="appendix__sub">作品附录 · 方法、数据与文献查阅</p>
+      </div>
+      <div class="appendix-grid">
+        <!-- 01 数据来源与样本范围 -->
+        <details class="appendix-section" id="appendix-sources" open>
+          <summary><span class="ref-group__num">01</span><span class="appendix-section__label">数据来源与样本范围</span></summary>
+          <div class="appendix-section__body">
+            <p>7月批次覆盖14个地区（含经开区），包括59个公租房项目和10个保租房项目，合计3300套。5月6日的清洗表明细有50条记录、3500套、12个地区，数据单独保留。</p>
+            <p>本批房源信息来自北京青年专项配租房源信息表，由本组清洗、整理与统计；地区房源占比统一以3300套为分母。就业分区数据来自北京市第五次全国经济普查公报（第七号），分区数据不含铁路运输业；通勤背景数据来自《2025年中国主要城市通勤监测报告》。</p>
+            <ul class="source-list">
+              <li>《关于北京保障房中心部分房源面向新毕业大学生专项配租的公告》，北京保障房中心，2026年5月6日。<a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260506_4638085.html" target="_blank" rel="noopener">查看5月官方公告</a></li>
+              <li>《覆盖近五届毕业生及青年人才 3300套专项保障房房源启动配租》，《北京日报》，2026年7月21日。<a href="assets/image3.png">查看汇报所附报道截图</a></li>
+              <li>中国城市规划设计研究院等<a href="https://renqi.map.baidu.com/reports/landing?id=189" target="_blank" rel="noopener">《2025年中国主要城市通勤监测报告》</a>，第17—20页。图中引用2024年中心城区通勤人口数据。</li>
+              <li>北京市统计局、北京市第五次全国经济普查领导小组办公室<a href="https://tjj.beijing.gov.cn/zxfbu/202503/P020250313413828494860.pdf" target="_blank" rel="noopener">《北京市第五次全国经济普查公报（第七号）——分区域基本情况》</a>，2025年3月13日，表2。</li>
+              <li>课堂汇报材料、Datawrapper 发布数据、三张原创离线图表及配租资料。<a href="https://datawrapper.dwcdn.net/GePo5/7/" target="_blank" rel="noopener">查看原地图</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 02 数据清洗与计算方法 -->
+        <details class="appendix-section" id="appendix-methods" open>
+          <summary><span class="ref-group__num">02</span><span class="appendix-section__label">数据清洗与计算方法</span></summary>
+          <div class="appendix-section__body">
+            <p>小组核对了项目名称、地址、套数、单价和面积。地图以 WGS84 坐标定位，多地址项目取主位置。网站按同名项目核对地图表、全量 CSV 和地铁距离完善表，以全量 CSV 编号连接项目和路线。公告租金单价按套数在地区内加权，项目估算月租沿用地图表字段。</p>
+            <p>地铁接驳采用完善表中的运营站骑行距离。2026年12月15日查询，设定12月16日早8点出发，公交、地铁及必要步行接驳取合规方案中的最短预计时间；目的地为国贸大厦A座、中关村SOHO、望京SOHO塔三，同耗时取首条，保留3条超过180分钟的记录。</p>
+            <p>月租按面积区间中点估算，差额先相减再取整；全年时间以每月通勤22天、全年12个月折算，每个工作日按8小时换算。精确预算采用地图表估算月租，4个项目与路线表相差0.01元，不影响整数预算分组。</p>
+          </div>
+        </details>
+
+        <!-- 03 研究局限与参考文献 -->
+        <details class="appendix-section" id="reference-list">
+          <summary><span class="ref-group__num">03</span><span class="appendix-section__label">研究局限与参考文献</span></summary>
+          <div class="appendix-section__body">
+            <p>全量 CSV 的直线距离与完善表有版本差异；完善表相对全量 CSV 有14个项目的站名不同、51个项目的直线距离数值不同，本网站用完善表的骑行距离展示项目对照。原气泡图保留64条记录，按项目未加权，一元线性拟合 R² 约为0.19；按11个地区组的项目均值拟合，样本内 R² 约为0.63。两项结果无法识别各因素的独立作用。</p>
+            <p>部分地区仅一个项目，样本也仅覆盖本批配租房源；路线受班次、换乘和点位影响，不能代表整个就业区或实际出行。远山嘉园至国贸未取得合规路线，不能据此判定不可达。7月房源表中经开区与普查中的亦庄新城及其核心区边界对应关系尚待核对，相关分区比较限于空间分布；比例差无法估算住房缺口或证明实际职住错配。上述结果不作为保障房布局合理性的判定依据。</p>
+            <p class="ref-group__title"><span class="ref-group__num">文献</span>学术研究与理论依据</p>
+            <ol class="academic-refs">
+              <li class="ref-item" id="reference-1">
+                <span class="ref-num">[1]</span>
+                <div class="ref-body">Chen, M., Zhang, W., &amp; Lu, D. (2015). Examining spatial pattern and location choice of affordable housing in Beijing, China: Developing a workable assessment framework. <em>Urban Studies</em>.
+                  <span class="ref-links"><a href="https://doi.org/10.1177/0042098014542133" target="_blank" rel="noopener">查看原文 ↗</a><a href="#cite-ref-1" data-back="cite-ref-1">返回正文 ↑</a></span>
+                </div>
+              </li>
+              <li class="ref-item" id="reference-2">
+                <span class="ref-num">[2]</span>
+                <div class="ref-body">申犁帆，龙雨，田莉，郝钰泽. 空间异质性视角下公共服务设施对大城市住房租金的影响——基于一种机器学习改进方法的实证研究[J]. 中国土地科学，2023，37(12)：67-79.
+                  <span class="ref-links"><a href="https://www.geores.com.cn/zgtdkx/CN/10.11994/zgtdkx.20231127.154826" target="_blank" rel="noopener">查看原文 ↗</a><a href="#cite-ref-2" data-back="cite-ref-2">返回正文 ↑</a></span>
+                </div>
+              </li>
+              <li class="ref-item" id="reference-3">
+                <span class="ref-num">[3]</span>
+                <div class="ref-body">申犁帆，龙雨，夏菁，张纯. 多层级公共服务供给对大城市租房群体居住分异的影响——基于北京市的实证研究[J]. 地理科学进展，2024，43(8)：1496-1512.
+                  <span class="ref-links"><a href="https://www.progressingeography.com/CN/10.18306/dlkxjz.2024.08.003" target="_blank" rel="noopener">查看原文 ↗</a><a href="#cite-ref-3" data-back="cite-ref-3">返回正文 ↑</a></span>
+                </div>
+              </li>
+              <li class="ref-item" id="reference-4">
+                <span class="ref-num">[4]</span>
+                <div class="ref-body">郑思齐，刘可婧，孙伟增. 住房与交通综合可支付性指数的设计与应用：以北京为例[R]. 北京大学—林肯研究院城市发展与土地政策研究中心，2011.
+                  <span class="ref-links"><a href="https://plc.pku.edu.cn/info/1148/1487.htm" target="_blank" rel="noopener">查看原文 ↗</a><a href="#cite-ref-4" data-back="cite-ref-4">返回正文 ↑</a></span>
+                </div>
+              </li>
+              <li class="ref-item" id="reference-5">
+                <span class="ref-num">[5]</span>
+                <div class="ref-body">Zhang, C., &amp; Man, J. (2015). Examining Job Accessibility of the Urban Poor by Urban Metro and Bus: A Case Study of Beijing. <em>Urban Rail Transit</em>.
+                  <span class="ref-links"><a href="https://doi.org/10.1007/s40864-015-0026-5" target="_blank" rel="noopener">查看原文 ↗</a><a href="#cite-ref-5" data-back="cite-ref-5">返回正文 ↑</a></span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- 04 数据下载与团队信息 -->
+        <details class="appendix-section" id="appendix-downloads">
+          <summary><span class="ref-group__num">04</span><span class="appendix-section__label">数据下载与团队信息</span></summary>
+          <div class="appendix-section__body">
+            <ul class="download-list">
+              <li><a download href="data/original/北京青年配租69项目全量数据.csv">7月69项目全量数据（CSV）</a></li>
+              <li><a download href="data/original/最新-北京青年配租69项目_地铁距离完善表%20副本%202.xlsx">7月地铁距离完善表（Excel）</a></li>
+              <li><a download href="data/datawrapper-GePo5-v7.csv">Datawrapper 原始地图数据（CSV）</a></li>
+              <li><a download href="data/original/北京新毕业大学生专项配租_表格清洗.xlsx">5月配租清洗表（Excel）</a></li>
+              <li><a href="downloads/README.md">本地预览与部署说明</a></li>
+              <li><a href="downloads/data-audit.md">原始文件清单与数据核对记录</a></li>
+              <li><a download href="downloads/beijing-classroom.zip">课堂离线版（ZIP，解压后打开 index.html）</a></li>
+              <li><a download href="downloads/beijing-youth-housing.zip">完整网站源码与原始资料（ZIP）</a></li>
+            </ul>
+            <p>第二组 · 王元佑、袁迪、张怡雯。本作品用于课程学习，原始公告、报道、地图底图及转载图片权利归各权利人。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <svg class="footer-skyline" viewBox="0 0 1440 74" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="building"><rect x="0" y="34" width="120" height="40"/><rect x="128" y="18" width="86" height="56"/><rect x="222" y="42" width="150" height="32"/><rect x="380" y="26" width="104" height="48"/><rect x="492" y="46" width="182" height="28"/><rect x="682" y="30" width="98" height="44"/><rect x="788" y="44" width="168" height="30"/><rect x="964" y="20" width="92" height="54"/><rect x="1064" y="40" width="138" height="34"/><rect x="1210" y="28" width="104" height="46"/><rect x="1322" y="44" width="118" height="30"/></g>
+    <g><rect class="win" x="20" y="46" width="6" height="8"/><rect class="win" x="150" y="30" width="6" height="8"/><rect class="win" x="244" y="52" width="6" height="8"/><rect class="win" x="398" y="38" width="6" height="8"/><rect class="win" x="520" y="54" width="6" height="8"/><rect class="win" x="700" y="42" width="6" height="8"/><rect class="win" x="810" y="54" width="6" height="8"/><rect class="win" x="984" y="32" width="6" height="8"/><rect class="win" x="1090" y="50" width="6" height="8"/><rect class="win" x="1230" y="40" width="6" height="8"/><rect class="win" x="1350" y="54" width="6" height="8"/></g>
+  </svg>
+  <div class="shell"><span>北京青年保障房 · 第二组课程作品</span><a href="#top" class="footer-back"><svg class="footer-back__win" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="3" y="2" width="14" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2V18M3 10H17" stroke="currentColor" stroke-width="1.3"/><rect x="4.5" y="3.5" width="4.5" height="5.5" fill="currentColor" opacity=".7"/></svg>返回页首 · 回到那扇亮着灯的窗</a></div>
+</footer>
+<noscript><p class="no-script">启用 JavaScript 可切换图表、查看项目对照和使用预算筛选。</p></noscript>
+</body>
+</html>

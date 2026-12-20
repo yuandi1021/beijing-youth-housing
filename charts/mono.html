@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>租金与到最近地铁站的距离（02）· 北京青年配租 2026</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #F6F7F9;
+    color: #1F2329;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 44px; }
+  .card {
+    background: #fff;
+    border: 0.5px solid #E5E8ED;
+    border-radius: 14px;
+    padding: 10px 12px 6px;
+    position: relative;
+  }
+  .bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin: 14px 2px 0;
+  }
+  button {
+    font: inherit; font-size: 13px;
+    padding: 7px 14px;
+    color: #1F2329; background: #fff;
+    border: 0.5px solid #D8DCE3; border-radius: 8px;
+    cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  button:hover { background: #F4F6F9; border-color: #C3C9D3; }
+  button.primary { background: #1F2329; color: #fff; border-color: #1F2329; }
+  button.primary:hover { background: #34393F; }
+  label.chk {
+    font-size: 13px; color: #4B5158; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 10px; cursor: pointer; user-select: none;
+  }
+  .spacer { flex: 1; }
+  svg { display: block; width: 100%; height: auto; }
+  .tip {
+    position: absolute; pointer-events: none; opacity: 0;
+    transform: translate(-50%, -100%) translateY(-12px);
+    background: rgba(255,255,255,.98);
+    border: 0.5px solid #E1E5EB;
+    box-shadow: 0 6px 20px rgba(20,26,38,.10);
+    border-radius: 10px; padding: 10px 12px;
+    min-width: 168px; max-width: 240px;
+    transition: opacity .12s;
+    font-size: 12px; line-height: 1.55;
+    z-index: 5;
+  }
+  .tip .nm { font-size: 13px; font-weight: 500; color: #1F2329; margin-bottom: 5px; }
+  .tip .rw { display: flex; justify-content: space-between; gap: 14px; color: #5F666F; }
+  .tip .rw b { font-weight: 500; color: #1F2329; font-variant-numeric: tabular-nums; }
+  .tip .tag {
+    display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 20px;
+    margin-bottom: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <svg id="chart" viewBox="0 0 1000 660" role="img" aria-label="租金与到最近地铁站距离的气泡图（单色版）"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="bar">
+    <button class="primary" id="play">重播</button>
+    <label class="chk"><input type="checkbox" id="showLabels" checked> 显示主要标签</label>
+    <label class="chk"><input type="checkbox" id="showTrail"> 高亮重点 9 个项目</label>
+    <label class="chk"><input type="checkbox" id="byType"> 按房源类型着色</label>
+    <label class="chk"><input type="checkbox" id="showFit"> 显示趋势线</label>
+    <span class="spacer"></span>
+    <button id="png">导出 PNG</button>
+  </div>
+</div>
+
+<script>
+const DATA = [["燕保·双桥家园", 2.97, 42.0, 51.0, "公租房"], ["怡景园", 0.93, 48.0, 20.0, "公租房"], ["燕保·北焦家园", 0.89, 60.0, 303.0, "公租房"], ["熙悦尚郡家园", 2.03, 65.0, 16.0, "公租房"], ["燕保·汇鸿家园", 1.12, 48.0, 22.0, "公租房"], ["燕保·百湾家园", 1.17, 70.0, 231.0, "公租房"], ["燕保·马泉营家园", 1.3, 42.0, 57.0, "公租房"], ["瑞湾家园", 2.0, 44.0, 48.0, "公租房"], ["燕保·平乐园家园", 1.0, 97.7, 52.0, "公租房"], ["燕保·高米店家园", 1.78, 38.0, 40.0, "公租房"], ["众美雅苑", 4.9, 30.0, 1.0, "公租房"], ["天宫院小区", 1.31, 40.0, 33.0, "公租房"], ["新源时代", 0.83, 40.0, 7.0, "公租房"], ["兴荣家园", 6.25, 30.0, 30.0, "公租房"], ["新城嘉园", 11.84, 24.0, 30.0, "公租房"], ["亦庄新城", 2.91, 35.0, 25.0, "公租房"], ["怡景名苑", 2.58, 37.0, 70.0, "公租房"], ["盛悦家园", 1.11, 44.0, 11.0, "公租房"], ["燕保·台湖家园（西区）", 1.4, 39.0, 84.0, "公租房"], ["北汽顺通路（顺通家园）", 2.79, 35.0, 50.0, "公租房"], ["双裕南小街1号院", 1.9, 38.0, 50.0, "公租房"], ["凯睿家园", 4.53, 46.0, 90.0, "公租房"], ["板桥北街1号院", 12.31, 23.0, 30.0, "公租房"], ["鑫牛南路2号院", 12.24, 20.0, 30.0, "公租房"], ["顺兴街17号院", 6.96, 26.0, 50.0, "公租房"], ["慧谷嘉园", 32.14, 16.0, 30.0, "公租房"], ["远山嘉园", 37.06, 18.0, 24.0, "公租房"], ["京铁和园", 0.93, 60.0, 3.0, "公租房"], ["彩虹家园", 4.01, 50.0, 32.0, "公租房"], ["同馨家园", 1.98, 50.0, 43.0, "公租房"], ["阅园四区", 3.49, 51.0, 35.0, "公租房"], ["燕保·银地家园", 1.85, 46.0, 60.0, "公租房"], ["燕保·郭公庄家园（北区）", 0.52, 50.0, 106.0, "公租房"], ["燕保·郭公庄家园（南区）", 1.58, 50.0, 310.0, "公租房"], ["燕保·郭公庄家园（南区）（剩余地块）", 1.24, 56.0, 60.0, "公租房"], ["康润家园", 3.48, 46.0, 213.0, "公租房"], ["燕保·琢玉园", 1.21, 72.0, 21.0, "公租房"], ["保利芳园", 4.6, 36.0, 15.0, "公租房"], ["溪城家园", 3.1, 47.0, 26.0, "公租房"], ["悦府家园", 0.36, 48.0, 50.0, "公租房"], ["睿府嘉园", 1.09, 36.0, 10.0, "公租房"], ["乐活雅苑", 1.82, 20.0, 20.0, "公租房"], ["紫欣苑", 1.47, 24.0, 40.0, "公租房"], ["燕保·大学城家园", 1.06, 33.0, 11.0, "公租房"], ["佳和家苑", 2.13, 30.0, 5.0, "公租房"], ["良乡良才路项目", 6.38, 22.0, 10.0, "公租房"], ["天资华府", 2.92, 38.0, 10.0, "公租房"], ["朗悦嘉园", 1.58, 35.0, 5.0, "公租房"], ["安盛家园", 2.43, 36.0, 10.0, "公租房"], ["青春天著佳苑", 0.5, 36.0, 5.0, "公租房"], ["富禧良嘉园", 2.84, 32.0, 20.0, "公租房"], ["燕保·阜盛家园", 2.59, 33.0, 295.0, "公租房"], ["稻田公租房", 0.44, 38.0, 20.0, "公租房"], ["领峰四季园", 2.43, 33.0, 30.0, "公租房"], ["清苑嘉园", 2.06, 36.0, 15.0, "公租房"], ["燕保·景贤园", 5.29, 72.0, 30.0, "保租房"], ["埝坛华庭", 1.73, 37.8, 25.0, "保租房"], ["福兴雅苑", 1.25, 38.0, 25.0, "保租房"], ["金鼎欣盛", 5.84, 37.5, 50.0, "保租房"], ["稻田保租房", 1.15, 38.0, 30.0, "保租房"], ["杨庄子", 1.29, 38.0, 8.0, "保租房"], ["张家场", 1.92, 38.0, 3.0, "保租房"], ["军留庄", 1.11, 38.0, 12.0, "保租房"], ["联合社区", 0.95, 38.0, 3.0, "保租房"]];
+
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('chart');
+const tip = document.getElementById('tip');
+
+const P = { L: 78, R: 950, T: 100, B: 556 };
+const X0 = 0, X1 = 38, Y0 = 15, Y1 = 100;
+const sx = d => P.L + (d - X0) / (X1 - X0) * (P.R - P.L);
+const sy = v => P.B - (v - Y0) / (Y1 - Y0) * (P.B - P.T);
+
+const MONO = { fill: '#95FF03', ring: 'rgba(104,158,0,.50)', soft: '#F1FFD6', text: '#4B7000' };
+const BY_TYPE = {
+  '公租房': { fill: '#95FF03', ring: 'rgba(104,158,0,.55)', soft: '#F1FFD6', text: '#4B7000' },
+  '保租房': { fill: '#28AFD1', ring: 'rgba(12,112,145,.50)', soft: '#DFF4FA', text: '#0C6B87' }
+};
+const TRAIL = new Set(['紫欣苑','燕保·阜盛家园','燕保·平乐园家园','远山嘉园','燕保·百湾家园','燕保·北焦家园','阅园四区','顺兴街17号院','板桥北街1号院']);
+
+function el(tag, attr, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attr) n.setAttribute(k, attr[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+/* ---------- 背景与网格 ---------- */
+el('rect', { x: 0, y: 0, width: 1000, height: 660, fill: '#FFFFFF' }, svg);
+const gGrid = el('g', {}, svg);
+
+for (let v = 20; v <= 90; v += 10) {
+  const y = sy(v);
+  el('line', { x1: P.L, y1: y, x2: P.R, y2: y, stroke: '#EEF0F4', 'stroke-width': 1 }, gGrid);
+  el('text', { x: P.L - 12, y: y + 4, 'font-size': 11.5, fill: '#98A0AA', 'text-anchor': 'end' }, gGrid).textContent = v;
+}
+for (let d = 0; d <= 35; d += 5) {
+  const x = sx(d);
+  el('line', { x1: x, y1: P.T, x2: x, y2: P.B, stroke: '#F5F6F8', 'stroke-width': 1 }, gGrid);
+  el('text', { x: x, y: P.B + 22, 'font-size': 11.5, fill: '#98A0AA', 'text-anchor': 'middle' }, gGrid).textContent = d;
+}
+el('line', { x1: P.L, y1: P.B, x2: P.R, y2: P.B, stroke: '#D9DEE6', 'stroke-width': 1 }, gGrid);
+el('line', { x1: P.L, y1: P.T, x2: P.L, y2: P.B, stroke: '#D9DEE6', 'stroke-width': 1 }, gGrid);
+
+/* ---------- 年份水印 ---------- */
+el('text', {
+  x: (P.L + P.R) / 2, y: (P.T + P.B) / 2 + 84,
+  'font-size': 240, 'font-weight': 600, fill: '#F5F7F9',
+  'text-anchor': 'middle', 'letter-spacing': -8
+}, svg).textContent = '2026';
+
+/* ---------- 标题 ---------- */
+el('text', { x: P.L - 20, y: 42, 'font-size': 20, 'font-weight': 500, fill: '#1F2329' }, svg)
+  .textContent = '租金与到最近地铁站的距离';
+el('text', { x: P.L - 20, y: 66, 'font-size': 12.5, fill: '#8C939D' }, svg)
+  .textContent = '北京青年配租 64 个项目 · 2026 年 · 每颗气泡是一个项目，气泡越大套数越多';
+
+/* ---------- 尺寸图例 ---------- */
+const maxU = Math.max(...DATA.map(d => d[3]));
+const rOf = u => 3 + 13 * Math.sqrt(u / maxU);
+{
+  const gLg = el('g', {}, svg);
+  let gx = 706;
+  [50, 150, 310].forEach(u => {
+    const r = rOf(u);
+    el('circle', { cx: gx + r, cy: 46, r: r, fill: 'none', stroke: '#C9D1DA', 'stroke-width': 1 }, gLg);
+    el('text', { x: gx + r * 2 + 6, y: 50, 'font-size': 11, fill: '#98A0AA' }, gLg).textContent = u + ' 套';
+    gx += r * 2 + 44;
+  });
+}
+
+/* ---------- 气泡 ---------- */
+const gBub = el('g', {}, svg);
+const gLab = el('g', { 'pointer-events': 'none' }, svg);
+
+const items = DATA.map(([name, dist, rent, units, type]) => {
+  const cx = sx(dist), cy = sy(rent);
+  const r = rOf(units);
+  const g = el('g', { transform: `translate(${cx},${cy}) scale(0)` }, gBub);
+  const c0 = MONO;
+  const circle = el('circle', {
+    r: r, fill: c0.fill, 'fill-opacity': .8,
+    stroke: c0.ring, 'stroke-width': 1.1
+  }, g);
+  const hit = el('circle', { r: Math.max(r, 10), fill: 'transparent', style: 'cursor:pointer' }, g);
+  return { name, dist, rent, units, type, cx, cy, r, g, hit, circle, t: dist / X1 };
+});
+
+/* ---------- 趋势线 ---------- */
+const fit = (() => {
+  const n = DATA.length;
+  const xs = DATA.map(d => d[1]), ys = DATA.map(d => d[2]);
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+  const b = sxy / sxx;
+  return { b, a: my - b * mx, r: sxy / Math.sqrt(sxx * syy), r2: (sxy * sxy) / (sxx * syy) };
+})();
+const gFit = el('g', { opacity: 0 }, svg);
+{
+  const dStart = 0.4;
+  let dEnd = (Y0 + 1.2 - fit.a) / fit.b;
+  dEnd = Math.min(dEnd, X1 - 1);
+  el('line', {
+    x1: sx(dStart), y1: sy(fit.a + fit.b * dStart),
+    x2: sx(dEnd), y2: sy(fit.a + fit.b * dEnd),
+    stroke: '#8A929E', 'stroke-width': 1.4, 'stroke-dasharray': '7 5', opacity: .6
+  }, gFit);
+  el('text', {
+    x: sx(dEnd) - 4, y: sy(fit.a + fit.b * dEnd) - 10,
+    'font-size': 10.5, fill: '#8F97A1', 'text-anchor': 'end'
+  }, gFit).textContent = `线性拟合  r = ${fit.r.toFixed(2)}  ·  R² = ${fit.r2.toFixed(2)}`;
+}
+
+/* ---------- 标签（防重叠贪心排布） ---------- */
+function overlaps(a, b) { return !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]); }
+const labSet = new Set();
+const labPos = {};
+const placed = [];
+for (const it of [...items].sort((a, b) => b.units - a.units)) {
+  const w = it.name.length * 10.8 + 6, h = 13;
+  let box = [it.cx + it.r + 4, it.cy - h / 2, it.cx + it.r + 4 + w, it.cy + h / 2];
+  if (box[2] > P.R - 6) box = [it.cx - it.r - 4 - w, it.cy - h / 2, it.cx - it.r - 4, it.cy + h / 2];
+  if (box[0] < P.L + 2 || box[2] > P.R - 4 || box[1] < P.T - 4 || box[3] > P.B + 6) continue;
+  if (placed.some(b => overlaps(box, b))) continue;
+  placed.push(box);
+  labSet.add(it.name);
+  labPos[it.name] = [box[0], box[1] + h / 2 + 3.6];
+}
+items.forEach(it => {
+  const pos = labPos[it.name] || [it.cx + it.r + 4, it.cy + 3.6];
+  const t = el('text', {
+    x: pos[0], y: pos[1],
+    'font-size': 11, fill: '#3A4048',
+    stroke: '#FFFFFF', 'stroke-width': 2.8, 'paint-order': 'stroke',
+    'stroke-linejoin': 'round', opacity: 0
+  }, gLab);
+  t.textContent = it.name;
+  it.label = t;
+});
+
+/* ---------- 扫描线 ---------- */
+const gScan = el('g', { opacity: 0 }, svg);
+el('line', {
+  id: 'scanLine', x1: P.L, y1: P.T + 6, x2: P.L, y2: P.B,
+  stroke: '#2B7FD4', 'stroke-width': 1.4, 'stroke-dasharray': '5 4', opacity: .55
+}, gScan);
+const scanLabel = el('text', {
+  id: 'scanLabel', x: P.L, y: 90, 'font-size': 11.5, fill: '#5C93CE', 'text-anchor': 'middle'
+}, gScan);
+
+/* ---------- 轴标题 ---------- */
+el('text', { x: (P.L + P.R) / 2, y: 616, 'font-size': 13, fill: '#4B5158', 'text-anchor': 'middle' }, svg)
+  .textContent = '到最近地铁站的骑行距离（km）';
+el('text', {
+  transform: `translate(30,${(P.T + P.B) / 2}) rotate(-90)`,
+  'font-size': 13, fill: '#4B5158', 'text-anchor': 'middle'
+}, svg).textContent = '租金（元/㎡·月）  rent';
+el('text', { x: P.L - 20, y: 644, 'font-size': 11, fill: '#AAB0BA' }, svg)
+  .textContent = '数据：gapminder版数据.xlsx（2026）· 距离为项目点到最近运营地铁站的骑行距离 · 单色版（房源类型同色）';
+
+/* ---------- 交互状态 ---------- */
+let hovered = -1, pinned = -1, trailOn = false, labelsOn = true, playing = false, typeOn = false, fitOn = false;
+
+function colorOf(it) { return typeOn ? BY_TYPE[it.type] : MONO; }
+
+function paint() {
+  items.forEach((it, i) => {
+    const active = i === hovered || i === pinned;
+    const inTrail = trailOn && TRAIL.has(it.name);
+    let op = .8, sc = 1;
+    if (hovered >= 0 || pinned >= 0) {
+      if (active) { op = 1; sc = 1.1; }
+      else if (pinned >= 0 && TRAIL.has(it.name) && TRAIL.has(items[pinned].name)) { op = .95; }
+      else { op = .15; }
+    } else if (trailOn) {
+      op = inTrail ? .95 : .16;
+      if (inTrail) sc = 1.06;
+    }
+    it.g.style.transition = 'opacity .18s';
+    it.g.style.opacity = op;
+    if (!playing && it.appeared) {
+      it.g.setAttribute('transform', `translate(${it.cx},${it.cy}) scale(${sc})`);
+    }
+    it.label.style.opacity = (labelsOn && labSet.has(it.name) && !trailOn && hovered < 0 && pinned < 0) ||
+      active ? 1 : 0;
+    it.label.style.fontWeight = active ? 500 : 400;
+  });
+  gFit.setAttribute('opacity', fitOn ? 1 : 0);
+}
+
+function recolor() {
+  items.forEach(it => {
+    const c = colorOf(it);
+    it.circle.setAttribute('fill', c.fill);
+    it.circle.setAttribute('stroke', c.ring);
+  });
+}
+
+items.forEach((it, i) => {
+  it.hit.addEventListener('pointerenter', e => {
+    hovered = i; paint(); showTip(it, e);
+  });
+  it.hit.addEventListener('pointermove', e => { if (hovered === i) showTip(it, e); });
+  it.hit.addEventListener('pointerleave', () => {
+    hovered = -1; paint(); tip.style.opacity = 0;
+  });
+  it.hit.addEventListener('click', e => {
+    e.stopPropagation();
+    pinned = (pinned === i) ? -1 : i;
+    paint();
+    if (pinned === i) { hovered = -1; showTip(it, e, true); }
+  });
+});
+
+svg.addEventListener('click', () => {
+  if (pinned >= 0) { pinned = -1; tip.style.opacity = 0; paint(); }
+});
+
+function showTip(it, e, keep) {
+  const c = colorOf(it);
+  tip.innerHTML =
+    `<div class="nm">${it.name}</div>` +
+    `<span class="tag" style="background:${c.soft};color:${c.text}">${it.type}</span>` +
+    `<div class="rw"><span>到地铁站</span><b>${it.dist.toFixed(2)} km</b></div>` +
+    `<div class="rw"><span>租金</span><b>${it.rent} 元/㎡·月</b></div>` +
+    `<div class="rw"><span>房源套数</span><b>${it.units} 套</b></div>`;
+  const card = svg.parentElement.getBoundingClientRect();
+  const box = svg.getBoundingClientRect();
+  const scale = box.width / 1000;
+  const x = (box.left - card.left) + it.cx * scale;
+  const y = (box.top - card.top) + it.cy * scale;
+  const w = card.width;
+  tip.style.left = Math.min(Math.max(x, 96), w - 96) + 'px';
+  tip.style.top = Math.max(y, 104) + 'px';
+  tip.style.opacity = 1;
+}
+
+/* ---------- 播放动画 ---------- */
+const DUR = 3400;
+let raf = 0, t0 = 0;
+
+function easeOutBack(u) {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+}
+
+function frame(now) {
+  const p = Math.min((now - t0) / DUR, 1);
+  const curD = X0 + p * (X1 - X0);
+
+  gScan.setAttribute('opacity', p < 1 ? 1 : 0);
+  const lineX = sx(curD);
+  document.getElementById('scanLine').setAttribute('x1', lineX);
+  document.getElementById('scanLine').setAttribute('x2', lineX);
+  scanLabel.setAttribute('x', Math.min(Math.max(lineX, P.L + 40), P.R - 40));
+  scanLabel.textContent = '≤ ' + curD.toFixed(1) + ' km';
+
+  items.forEach(it => {
+    const u = (p - it.t * .82) / .16;
+    if (u <= 0) { it.g.setAttribute('transform', `translate(${it.cx},${it.cy}) scale(0)`); it.appeared = false; return; }
+    const s = Math.min(easeOutBack(Math.min(u, 1)), 1.12);
+    it.g.setAttribute('transform', `translate(${it.cx},${it.cy}) scale(${s})`);
+    it.appeared = true;
+  });
+
+  if (p < 1) { raf = requestAnimationFrame(frame); }
+  else { playing = false; paint(); }
+}
+
+function play() {
+  cancelAnimationFrame(raf);
+  items.forEach(it => { it.appeared = false; });
+  playing = true;
+  gScan.setAttribute('opacity', 1);
+  t0 = performance.now();
+  raf = requestAnimationFrame(frame);
+}
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('showLabels').addEventListener('change', e => {
+  labelsOn = e.target.checked; paint();
+});
+document.getElementById('showTrail').addEventListener('change', e => {
+  trailOn = e.target.checked;
+  if (trailOn) { pinned = -1; hovered = -1; tip.style.opacity = 0; }
+  paint();
+});
+document.getElementById('byType').addEventListener('change', e => {
+  typeOn = e.target.checked; recolor(); paint();
+});
+document.getElementById('showFit').addEventListener('change', e => {
+  fitOn = e.target.checked; paint();
+});
+
+/* ---------- 导出 PNG ---------- */
+document.getElementById('png').addEventListener('click', () => {
+  try {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('width', 2000);
+    clone.setAttribute('height', 1320);
+    clone.setAttribute('xmlns', NS);
+    const data = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width = 2000; cv.height = 1320;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 2000, 1320);
+      ctx.drawImage(img, 0, 0, 2000, 1320);
+      const a = document.createElement('a');
+      a.download = '租金与地铁站距离02_气泡图.png';
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  } catch (err) {
+    alert('导出失败，可以改用截图：' + err.message);
+  }
+});
+
+/* ---------- 启动 ---------- */
+paint();
+play();
+</script>
+</body>
+</html>

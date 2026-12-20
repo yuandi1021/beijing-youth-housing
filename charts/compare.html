@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选一套房，租金与通勤如何权衡？</title>
+<style>
+:root{color-scheme:light;--ink:#202d3a;--title:#0b2446;--muted:#4b5e72;--line:#dce5ee;--a:#205895;--b:#a85f2f;--mark-b:#b76b36;--sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 var(--sans)}
+main{max-width:1120px;margin:auto;padding:clamp(12px,2.4vw,28px)}
+h1,h2,p{margin:0}
+h1{font:800 clamp(23px,3.6vw,43px)/1.2 var(--serif);color:var(--title);letter-spacing:-.025em;text-wrap:balance}
+header p{margin-top:7px;color:var(--muted);font-size:clamp(13px,1.5vw,16px)}
+header{margin-bottom:16px}
+.destination{background:#edf3f9;border:1px solid #e1eaf3;border-radius:8px;padding:9px 14px 12px;display:grid;justify-items:center;gap:4px;font-weight:700;color:var(--title)}
+.destination select{width:min(100%,365px)}
+.projects,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+fieldset{min-width:0;margin:0;padding:10px 12px 12px;border:0;border-radius:8px;background:var(--tint);color:var(--tone)}
+.a{--tone:var(--a);--tint:#edf4fb}
+.b{--tone:var(--b);--tint:#faf1e9}
+.project-title{font-weight:750;font-size:16px;margin-bottom:5px}
+.inputs{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:9px}
+label{display:grid;min-width:0;gap:3px}
+.inputs span{font-size:13px}
+.search{margin-top:5px;font-size:12px}
+.search summary{cursor:pointer;width:fit-content}
+.search label{margin-top:4px}
+.search input{width:100%;max-width:260px;min-height:36px;padding:5px 8px;border:1px solid #cbd7e2;border-radius:5px;background:#fff;color:var(--ink);font:16px var(--sans)}
+.project-name{margin-top:3px;font-size:12px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+select{display:block;width:100%;min-width:0;min-height:42px;padding:7px 9px;color:var(--ink);background:#fff;border:1px solid #cbd7e2;border-radius:5px;font:inherit;font-size:16px}
+input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #2868a7;outline-offset:2px}
+.card{background:#f5f8fb;border:1px solid #e3ebf2;border-radius:9px;min-width:0;padding:clamp(12px,1.9vw,20px)}
+h2{font-weight:750;line-height:1.35;font-size:clamp(16px,2vw,21px);color:var(--title);text-wrap:balance}
+.overview{margin-top:8px;display:flex;align-items:baseline;gap:6px;color:var(--title)}
+.overview strong{font-size:clamp(32px,5vw,49px);font-weight:800;line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.unit{font-size:14px}
+.comment{font-size:14px;color:var(--muted);margin-top:4px;min-height:2.9em}
+.chart{height:116px;min-width:0;position:relative}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.axis{stroke:#cdd9e4;stroke-width:1}
+.grid{stroke:#e1e8ef;stroke-width:1}
+.tick,.chart-unit{fill:#526477;font:11px var(--sans)}
+.plot-label{fill:#26394d;font:750 12px var(--sans)}
+.endpoints{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;font-size:13px;font-weight:750;margin-top:4px}
+.endpoints span:first-child,.annual-side.a{color:var(--a)}
+.endpoints span:last-child,.annual-side.b{color:var(--b)}
+.annual{margin-top:12px}
+.annual-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;text-align:center;align-items:center;margin-top:10px}
+.annual-grid strong{display:block;font-size:clamp(20px,3.7vw,34px);line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.annual-grid small{display:block;color:var(--muted);font-size:12px}
+.annual-main strong{color:var(--title);font-size:clamp(30px,5vw,50px)}
+.annual-main small{margin-top:3px}
+footer{margin-top:12px;color:var(--muted);font-size:12px}
+footer p+p{margin-top:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:690px){.results{grid-template-columns:1fr}.comment{min-height:0}.chart{height:105px}}
+@media(max-width:690px){.projects{grid-template-columns:1fr;gap:8px}.inputs{grid-template-columns:minmax(0,.76fr) minmax(0,1.65fr)}.annual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-main{grid-column:1/-1;grid-row:1}.annual-side{padding-top:6px}.annual-grid strong{font-size:25px}.annual-main strong{font-size:38px}}
+@media(max-width:420px){main{padding:9px}.inputs{grid-template-columns:minmax(0,1fr)}h2{font-size:16px}}
+
+body{background:#f7f9fc}
+main{padding:0}
+.destination{display:flex;justify-content:center;align-items:center;background:none;border:none;padding:0 0 8px;gap:16px}
+.destination select{width:145px}
+fieldset{border-radius:0;border-top:2px solid var(--tone)}
+.card{background:none;border:0;border-radius:0;padding:16px 0 0}
+.projects,.results{column-gap:28px}
+.annual{border-top:1px solid var(--line);margin-top:20px;text-align:center}
+.annual-grid{margin-top:16px}
+.search summary{color:inherit}
+@media(max-width:690px){.destination{justify-content:space-between;gap:4px;font-size:14px}.destination select{width:40%}.inputs{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}.inputs select{font-size:14px;padding-inline:4px}.card{padding-top:10px}.annual-grid{row-gap:14px}}
+@media(max-width:305px){.inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="widget">
+
+<label class="destination" for="destination">选择就业目的地
+<select id="destination"></select></label>
+<section class="projects" aria-label="选择对比项目">
+<fieldset class="a"><legend class="sr">项目 A</legend><p class="project-title" aria-hidden="true">项目 A</p>
+<div class="inputs"><label><span>地区</span><select id="district-a"></select></label>
+<label><span>房源项目</span><select id="project-a"></select><span class="project-name" id="name-a" hidden></span></label></div>
+<details class="search"><summary>搜索房源</summary><label><span>项目名或编号</span>
+<input id="search-a" type="search" placeholder="如北焦家园或 T1-3" autocomplete="off"></label><span id="matches-a" role="status"></span></details></fieldset>
+<fieldset class="b"><legend class="sr">项目 B</legend><p class="project-title" aria-hidden="true">项目 B</p>
+<div class="inputs"><label><span>地区</span><select id="district-b"></select></label>
+<label><span>房源项目</span><select id="project-b"></select><span class="project-name" id="name-b" hidden></span></label></div>
+<details class="search"><summary>搜索房源</summary><label><span>项目名或编号</span>
+<input id="search-b" type="search" placeholder="如北焦家园或 T1-3" autocomplete="off"></label><span id="matches-b" role="status"></span></details></fieldset>
+</section>
+<div class="results">
+<section class="card" aria-labelledby="rent-heading">
+<h2 id="rent-heading">估算月租相差多少？</h2>
+<p class="overview"><strong id="rent-gap"></strong><span class="unit" id="rent-unit">元/月</span></p>
+<p class="comment" id="rent-comment"></p>
+<div class="chart" id="rent-plot"><svg role="img"></svg></div>
+</section>
+<section class="card" aria-labelledby="minutes-heading">
+<h2 id="minutes-heading">预计单程相差多久？</h2>
+<p class="overview"><strong id="minutes-gap"></strong><span class="unit" id="minutes-unit">分钟</span></p>
+<p class="comment" id="minutes-comment"></p>
+<div class="endpoints"><span id="minutes-a"></span><span id="minutes-b"></span></div>
+<div class="chart" id="commute-plot"><svg role="img"></svg></div>
+</section>
+</div>
+<section class="card annual" aria-labelledby="annual-heading">
+<h2 id="annual-heading">每月通勤22天，一年往返要花多久？</h2>
+<div class="annual-grid">
+<div class="annual-side a"><span>项目 A</span><strong id="year-a"></strong></div>
+<div class="annual-main"><span>预计全年往返时间差</span><strong id="year-gap"></strong><small id="year-comment"></small></div>
+<div class="annual-side b"><span>项目 B</span><strong id="year-b"></strong></div>
+</div>
+</section>
+<p class="sr" id="change-summary" role="status" aria-live="polite"></p>
+<noscript><p>请启用浏览器的 JavaScript 以使用房源筛选和对比。</p></noscript>
+
+</main>
+<script type="application/json" id="widget-data">{"places":["国贸","中关村","望京"],"projects":[{"id":"T1-1","label":"燕保·双桥家园（T1-1）","district":"朝阳区","rent":216573,"units":51,"routes":{"中关村":[110,968],"国贸":[65,572],"望京":[95,836]}},{"id":"T1-2","label":"怡景园（T1-2）","district":"朝阳区","rent":247128,"units":20,"routes":{"中关村":[95,836],"国贸":[55,484],"望京":[85,748]}},{"id":"T1-3","label":"燕保·北焦家园（T1-3）","district":"朝阳区","rent":313950,"units":303,"routes":{"中关村":[95,836],"国贸":[55,484],"望京":[85,748]}},{"id":"T1-4","label":"熙悦尚郡家园（T1-4）","district":"朝阳区","rent":328478,"units":16,"routes":{"中关村":[85,748],"国贸":[50,440],"望京":[70,616]}},{"id":"T1-5","label":"燕保·汇鸿家园（T1-5）","district":"朝阳区","rent":252528,"units":22,"routes":{"中关村":[85,748],"国贸":[55,484],"望京":[75,660]}},{"id":"T1-6","label":"燕保·百湾家园（T1-6）","district":"朝阳区","rent":395640,"units":231,"routes":{"中关村":[75,660],"国贸":[40,352],"望京":[70,616]}},{"id":"T1-7","label":"燕保·马泉营家园（T1-7）","district":"朝阳区","rent":222600,"units":57,"routes":{"中关村":[85,748],"国贸":[65,572],"望京":[40,352]}},{"id":"T1-8","label":"瑞湾家园（T1-8）","district":"朝阳区","rent":248204,"units":48,"routes":{"中关村":[95,836],"国贸":[80,704],"望京":[50,440]}},{"id":"T1-9","label":"燕保·平乐园家园（T1-9）","district":"朝阳区","rent":860151,"units":52,"routes":{"中关村":[75,660],"国贸":[40,352],"望京":[65,572]}},{"id":"T1-10","label":"燕保·高米店家园（T1-10）","district":"大兴区","rent":174781,"units":40,"routes":{"中关村":[95,836],"国贸":[85,748],"望京":[120,1056]}},{"id":"T1-11","label":"众美雅苑（T1-11）","district":"大兴区","rent":177030,"units":1,"routes":{"中关村":[115,1012],"国贸":[120,1056],"望京":[145,1276]}},{"id":"T1-12","label":"天宫院小区（T1-12）","district":"大兴区","rent":356080,"units":33,"routes":{"中关村":[95,836],"国贸":[95,836],"望京":[125,1100]}},{"id":"T1-13","label":"新源时代（T1-13）","district":"大兴区","rent":357900,"units":7,"routes":{"中关村":[90,792],"国贸":[90,792],"望京":[120,1056]}},{"id":"T1-14","label":"兴荣家园（T1-14）","district":"大兴区","rent":182250,"units":30,"routes":{"中关村":[135,1188],"国贸":[135,1188],"望京":[165,1452]}},{"id":"T1-15","label":"新城嘉园（T1-15）","district":"大兴区","rent":181452,"units":30,"routes":{"中关村":[145,1276],"国贸":[140,1232],"望京":[170,1496]}},{"id":"T1-16","label":"亦庄新城（T1-16）","district":"经开区","rent":180653,"units":25,"routes":{"中关村":[110,968],"国贸":[75,660],"望京":[120,1056]}},{"id":"T1-17","label":"怡景名苑（T1-17）","district":"经开区","rent":186684,"units":70,"routes":{"中关村":[110,968],"国贸":[75,660],"望京":[120,1056]}},{"id":"T1-18","label":"盛悦家园（T1-18）","district":"经开区","rent":201014,"units":11,"routes":{"中关村":[95,836],"国贸":[65,572],"望京":[100,880]}},{"id":"T1-19","label":"燕保·台湖家园（西区）（T1-19）","district":"通州区","rent":230139,"units":84,"routes":{"中关村":[110,968],"国贸":[65,572],"望京":[100,880]}},{"id":"T1-20","label":"北汽顺通路（顺通家园）（T1-20）","district":"顺义区","rent":144305,"units":50,"routes":{"中关村":[125,1100],"国贸":[105,924],"望京":[80,704]}},{"id":"T1-21","label":"双裕南小街1号院（T1-21）","district":"顺义区","rent":161728,"units":50,"routes":{"中关村":[105,924],"国贸":[85,748],"望京":[60,528]}},{"id":"T1-22","label":"凯睿家园（T1-22）","district":"顺义区","rent":256542,"units":90,"routes":{"中关村":[100,880],"国贸":[75,660],"望京":[75,660]}},{"id":"T1-23","label":"板桥北街1号院（T1-23）","district":"顺义区","rent":151547,"units":30,"routes":{"中关村":[90,792],"国贸":[140,1232],"望京":[85,748]}},{"id":"T1-24","label":"鑫牛南路2号院（T1-24）","district":"顺义区","rent":110850,"units":30,"routes":{"中关村":[140,1232],"国贸":[120,1056],"望京":[95,836]}},{"id":"T1-25","label":"顺兴街17号院（T1-25）","district":"顺义区","rent":126204,"units":50,"routes":{"中关村":[145,1276],"国贸":[125,1100],"望京":[100,880]}},{"id":"T1-26","label":"慧谷嘉园（T1-26）","district":"平谷区","rent":85384,"units":30,"routes":{"中关村":[155,1364],"国贸":[140,1232],"望京":[155,1364]}},{"id":"T1-27","label":"远山嘉园（T1-27）","district":"平谷区","rent":76923,"units":24,"routes":{"中关村":[210,1848],"国贸":[null,null],"望京":[150,1320]}},{"id":"T1-28","label":"京铁和园（T1-28）","district":"西城区","rent":247950,"units":3,"routes":{"中关村":[65,572],"国贸":[70,616],"望京":[100,880]}},{"id":"T1-29","label":"彩虹家园（T1-29）","district":"丰台区","rent":325225,"units":32,"routes":{"中关村":[80,704],"国贸":[95,836],"望京":[130,1144]}},{"id":"T1-30","label":"同馨家园（T1-30）","district":"丰台区","rent":341525,"units":43,"routes":{"中关村":[75,660],"国贸":[95,836],"望京":[120,1056]}},{"id":"T1-31","label":"阅园四区（T1-31）","district":"丰台区","rent":280449,"units":35,"routes":{"中关村":[70,616],"国贸":[85,748],"望京":[125,1100]}},{"id":"T1-32","label":"燕保·银地家园（T1-32）","district":"丰台区","rent":239292,"units":60,"routes":{"中关村":[80,704],"国贸":[75,660],"望京":[100,880]}},{"id":"T1-33","label":"燕保·郭公庄家园（北区）（T1-33）","district":"丰台区","rent":245775,"units":106,"routes":{"中关村":[70,616],"国贸":[70,616],"望京":[110,968]}},{"id":"T1-34","label":"燕保·郭公庄家园（南区）（T1-34）","district":"丰台区","rent":233925,"units":310,"routes":{"中关村":[70,616],"国贸":[80,704],"望京":[120,1056]}},{"id":"T1-35","label":"燕保·郭公庄家园（南区）（剩余地块）（T1-35）","district":"丰台区","rent":268492,"units":60,"routes":{"中关村":[70,616],"国贸":[75,660],"望京":[115,1012]}},{"id":"T1-36","label":"康润家园（T1-36）","district":"丰台区","rent":223399,"units":213,"routes":{"中关村":[80,704],"国贸":[90,792],"望京":[130,1144]}},{"id":"T1-37","label":"燕保·琢玉园（T1-37）","district":"丰台区","rent":408096,"units":21,"routes":{"中关村":[55,484],"国贸":[70,616],"望京":[105,924]}},{"id":"T1-38","label":"保利芳园（T1-38）","district":"昌平区","rent":133236,"units":15,"routes":{"中关村":[85,748],"国贸":[95,836],"望京":[100,880]}},{"id":"T1-39","label":"溪城家园（T1-39）","district":"昌平区","rent":185556,"units":26,"routes":{"中关村":[85,748],"国贸":[80,704],"望京":[70,616]}},{"id":"T1-40","label":"悦府家园（T1-40）","district":"昌平区","rent":225984,"units":50,"routes":{"中关村":[75,660],"国贸":[75,660],"望京":[70,616]}},{"id":"T1-41","label":"睿府嘉园（T1-41）","district":"房山区","rent":165942,"units":10,"routes":{"中关村":[90,792],"国贸":[100,880],"望京":[140,1232]}},{"id":"T1-42","label":"乐活雅苑（T1-42）","district":"房山区","rent":118770,"units":20,"routes":{"中关村":[110,968],"国贸":[125,1100],"望京":[160,1408]}},{"id":"T1-43","label":"紫欣苑（T1-43）","district":"房山区","rent":106788,"units":40,"routes":{"中关村":[95,836],"国贸":[110,968],"望京":[145,1276]}},{"id":"T1-44","label":"燕保·大学城家园（T1-44）","district":"房山区","rent":196532,"units":11,"routes":{"中关村":[90,792],"国贸":[100,880],"望京":[140,1232]}},{"id":"T1-45","label":"佳和家苑（T1-45）","district":"房山区","rent":113700,"units":5,"routes":{"中关村":[85,748],"国贸":[95,836],"望京":[135,1188]}},{"id":"T1-46","label":"良乡良才路项目（T1-46）","district":"房山区","rent":150095,"units":10,"routes":{"中关村":[125,1100],"国贸":[135,1188],"望京":[170,1496]}},{"id":"T1-47","label":"天资华府（T1-47）","district":"房山区","rent":224200,"units":10,"routes":{"中关村":[95,836],"国贸":[110,968],"望京":[140,1232]}},{"id":"T1-48","label":"朗悦嘉园（T1-48）","district":"房山区","rent":162750,"units":5,"routes":{"中关村":[95,836],"国贸":[105,924],"望京":[145,1276]}},{"id":"T1-49","label":"安盛家园（T1-49）","district":"房山区","rent":196038,"units":10,"routes":{"中关村":[110,968],"国贸":[120,1056],"望京":[160,1408]}},{"id":"T1-50","label":"青春天著佳苑（T1-50）","district":"房山区","rent":203166,"units":5,"routes":{"中关村":[90,792],"国贸":[100,880],"望京":[140,1232]}},{"id":"T1-51","label":"富禧良嘉园（T1-51）","district":"房山区","rent":148096,"units":20,"routes":{"中关村":[110,968],"国贸":[120,1056],"望京":[160,1408]}},{"id":"T1-52","label":"燕保·阜盛家园（T1-52）","district":"房山区","rent":155513,"units":295,"routes":{"中关村":[110,968],"国贸":[115,1012],"望京":[155,1364]}},{"id":"T1-53","label":"稻田公租房（T1-53）","district":"房山区","rent":209931,"units":20,"routes":{"中关村":[70,616],"国贸":[80,704],"望京":[120,1056]}},{"id":"T1-54","label":"领峰四季园（T1-54）","district":"房山区","rent":169191,"units":30,"routes":{"中关村":[95,836],"国贸":[100,880],"望京":[140,1232]}},{"id":"T1-55","label":"清苑嘉园（T1-55）","district":"房山区","rent":214542,"units":15,"routes":{"中关村":[105,924],"国贸":[115,1012],"望京":[155,1364]}},{"id":"T1-56","label":"天成家园（T1-56）","district":"延庆区","rent":140064,"units":48,"routes":{"中关村":[170,1496],"国贸":[190,1672],"望京":[180,1584]}},{"id":"T1-57","label":"燕保·和悦家园（T1-57）","district":"延庆区","rent":108592,"units":47,"routes":{"中关村":[140,1232],"国贸":[150,1320],"望京":[160,1408]}},{"id":"T1-58","label":"燕保·喜悦家（T1-58）","district":"密云区","rent":68912,"units":20,"routes":{"中关村":[165,1452],"国贸":[145,1276],"望京":[135,1188]}},{"id":"T1-59","label":"燕保·清水湾（T1-59）","district":"密云区","rent":102071,"units":16,"routes":{"中关村":[190,1672],"国贸":[145,1276],"望京":[155,1364]}},{"id":"T2-1","label":"燕保·景贤园（T2-1）","district":"石景山区","rent":366912,"units":30,"routes":{"中关村":[90,792],"国贸":[100,880],"望京":[130,1144]}},{"id":"T2-2","label":"埝坛华庭（T2-2）","district":"大兴区","rent":327083,"units":25,"routes":{"中关村":[100,880],"国贸":[100,880],"望京":[130,1144]}},{"id":"T2-3","label":"福兴雅苑（T2-3）","district":"大兴区","rent":347757,"units":25,"routes":{"中关村":[85,748],"国贸":[85,748],"望京":[115,1012]}},{"id":"T2-4","label":"金鼎欣盛（T2-4）","district":"大兴区","rent":345056,"units":50,"routes":{"中关村":[120,1056],"国贸":[100,880],"望京":[135,1188]}},{"id":"T2-5","label":"燕宸·雁栖国际人才社区（T2-5）","district":"怀柔区","rent":197385,"units":18,"routes":{"中关村":[180,1584],"国贸":[160,1408],"望京":[145,1276]}},{"id":"T2-6","label":"稻田保租房（T2-6）","district":"房山区","rent":408253,"units":30,"routes":{"中关村":[80,704],"国贸":[90,792],"望京":[130,1144]}},{"id":"T2-7","label":"杨庄子（T2-7）","district":"房山区","rent":402173,"units":8,"routes":{"中关村":[85,748],"国贸":[95,836],"望京":[135,1188]}},{"id":"T2-8","label":"张家场（T2-8）","district":"房山区","rent":352393,"units":3,"routes":{"中关村":[95,836],"国贸":[100,880],"望京":[140,1232]}},{"id":"T2-9","label":"军留庄（T2-9）","district":"房山区","rent":398316,"units":12,"routes":{"中关村":[80,704],"国贸":[90,792],"望京":[130,1144]}},{"id":"T2-10","label":"联合社区（T2-10）","district":"房山区","rent":351158,"units":3,"routes":{"中关村":[85,748],"国贸":[95,836],"望京":[135,1188]}}],"defaults":{"destination":"望京","a":"T2-6","b":"T2-3"}}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('widget-data').textContent);
+const {projects,places,defaults}=data;
+const el=id=>document.getElementById(id);
+const set=(id,value)=>{el(id).textContent=value;};
+const number=new Intl.NumberFormat('zh-CN');
+const fmt=n=>number.format(n);
+const districtOrder=[...new Set(projects.map(p=>p.district))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+const colors=['#205895','#b76b36'];
+const placeSelect=el('destination');
+
+function options(select,items) {
+  select.replaceChildren(...items.map(([label,value])=>new Option(label,value)));
+}
+function rebuild(side,preferred,query="") {
+  const district=el('district-'+side).value;
+  const valid=projects.filter(p=>!district || p.district===district);
+  const picker=el('project-'+side);
+  const selected=valid.find(p=>p.id===preferred)||valid[0];
+  const term=query.trim().toLowerCase();
+  const matches=valid.filter(p=>!term||p.label.toLowerCase().includes(term));
+  const shown=matches.includes(selected)?matches:[selected,...matches];
+  options(picker,shown.map(p=>[p.label,p.id]));
+  picker.value=selected.id;
+  set('matches-'+side,term?(matches.length?(matches.length+' 个匹配项目，请从房源下拉框选择。'):'本地区没有匹配项目。'):'');
+}
+const ruler=document.createElement('canvas').getContext('2d');
+function fullNames() {
+  for(const side of ['a','b']){
+    const select=el('project-'+side);
+    const option=select.selectedOptions[0];
+    if(!option) continue;
+    const style=getComputedStyle(select);
+    ruler.font=style.fontSize+' '+style.fontFamily;
+    const full=el('name-'+side);
+    const needsFull=ruler.measureText(option.text).width>select.clientWidth-36;
+    if(full.textContent!==option.text) full.textContent=option.text;
+    full.hidden=!needsFull;
+    select.title=option.text;
+  }
+}
+function summary(diff,unit,verb) {
+  if(diff===null) return '至少有一个项目未获得合规路线，暂无可比数据。';
+  if(diff===0) return '两个项目相同。';
+  return (diff>0?'B 比 A ':'A 比 B ')+verb+fmt(Math.round(Math.abs(diff)))+' '+unit+'。';
+}
+const svgNS='http://www.w3.org/2000/svg';
+function mark(svg,tag,attributes,value) {
+  const node=document.createElementNS(svgNS,tag);
+  for(const [key,val] of Object.entries(attributes)) node.setAttribute(key,val);
+  if(value!==undefined) node.textContent=value;
+  svg.append(node);
+}
+function axis(svg, width, start, end, values, max, label) {
+  const scale=value=>start+value/max*(end-start);
+  values.forEach((value,i)=>{
+    const x=scale(value);
+    mark(svg,'line',{x1:x,x2:x,y1:12,y2:90,class:'grid'});
+    mark(svg,'text',{x,y:109,class:'tick','text-anchor':i===values.length-1?'end':i===0?'start':'middle'},fmt(value));
+  });
+  mark(svg,'line',{x1:start,x2:end,y1:90,y2:90,class:'axis'});
+  svg.setAttribute('viewBox','0 0 '+width+' 116');
+  svg.setAttribute('aria-label',label);
+  return scale;
+}
+let selection;
+function charts() {
+  if(!selection) return;
+  const [a,b,destination]=selection;
+  const rent=el('rent-plot').querySelector('svg');
+  const rw=Math.round(rent.clientWidth);
+  if(!rw) return;
+  rent.replaceChildren();
+  const rx=axis(rent,rw,24,rw-23,rw<310?[0,5000,10000]:[0,2500,5000,7500,10000],10000,
+    '月租金，A '+fmt(Math.round(a.rent/100))+' 元，B '+fmt(Math.round(b.rent/100))+' 元');
+  [a,b].forEach((p,i)=>{
+    const y=27+i*36;
+    const tip=rx(p.rent/100);
+    const outside=tip+46<=rw-6;
+    mark(rent,'text',{x:3,y:y+4,fill:colors[i],class:'plot-label'},i===0?'A':'B');
+    mark(rent,'rect',{x:24,y:y-8,width:Math.max(0,tip-24),height:17,rx:2,fill:colors[i]});
+    mark(rent,'text',{x:outside?tip+6:tip-5,y:y-12+(outside?16:0),
+      'text-anchor':outside?'start':'end',class:'plot-label'},fmt(Math.round(p.rent/100)));
+  });
+  const commute=el('commute-plot').querySelector('svg');
+  const cw=Math.round(commute.clientWidth);
+  if(!cw) return;
+  const mins=[a.routes[destination][0],b.routes[destination][0]];
+  commute.replaceChildren();
+  const cx=axis(commute,cw,13,cw-15,[0,60,120,180,240],240,'预计单程通勤，'+
+    mins.map((value,i)=>(i===0?'A ':'B ')+(value===null?'无合规路线':fmt(value)+' 分钟')).join('，'));
+  if(mins.every(v=>v!==null)) mark(commute,'line',{x1:cx(mins[0]),x2:cx(mins[1]),y1:50,y2:50,
+    stroke:'#aab9c9','stroke-width':3});
+  mins.forEach((v,i)=>{
+    if(v!==null) {
+      const equal=mins[0]===mins[1];
+      mark(commute,'circle',{cx:cx(v),cy:equal?44+i*12:50,r:5.5,fill:colors[i],stroke:'#fff','stroke-width':1.4});
+    }
+  });
+}
+function show() {
+  const a=projects.find(p=>p.id===el('project-a').value);
+  const b=projects.find(p=>p.id===el('project-b').value);
+  const dest=placeSelect.value;
+  const [am,ay]=a.routes[dest];
+  const [bm,by]=b.routes[dest];
+  const rentDiff=(b.rent-a.rent)/100;
+  const minuteDiff=am===null || bm===null?null:bm-am;
+  const yearDiff=ay===null || by===null?null:by-ay;
+  set('rent-gap',fmt(Math.round(Math.abs(rentDiff))));
+  set('rent-comment',summary(rentDiff,'元','估算月租高 '));
+  set('minutes-gap',minuteDiff===null?'—':fmt(Math.abs(minuteDiff)));
+  el('minutes-unit').hidden=minuteDiff===null;
+  set('minutes-comment',summary(minuteDiff,'分钟','预计单程多花 '));
+  set('minutes-a','A　'+(am===null?'无合规路线':fmt(am)+' 分钟'));
+  set('minutes-b','B　'+(bm===null?'无合规路线':fmt(bm)+' 分钟'));
+  set('year-a',ay===null?'暂无路线':fmt(ay)+' 小时');
+  set('year-b',by===null?'暂无路线':fmt(by)+' 小时');
+  set('year-gap',yearDiff===null?'—':fmt(Math.abs(yearDiff))+' 小时');
+  let yearText=summary(yearDiff,'小时','预计全年多花 ');
+  if(yearDiff!==null && yearDiff!==0) {
+    yearText=yearText.slice(0,-1)+'，约相当于 '+fmt(Math.round(Math.abs(yearDiff)/8))+' 个 8 小时工作日。';
+  }
+  set('year-comment',yearText);
+  set('change-summary',dest+'。'+el('rent-comment').textContent+el('minutes-comment').textContent+yearText);
+  selection=[a,b,dest];
+  charts();
+  fullNames();
+}
+
+options(placeSelect,places.map(p=>[p,p]));
+placeSelect.value=defaults.destination;
+for(const side of ['a','b']) {
+  const d=el('district-'+side);
+  options(d,[['全部地区',''],...districtOrder.map(x=>[x,x])]);
+  rebuild(side,defaults[side]);
+  const search=el('search-'+side);
+  d.addEventListener('change',()=>{search.value='';rebuild(side,el('project-'+side).value);show();});
+  search.addEventListener('input',()=>{rebuild(side,el('project-'+side).value,search.value);fullNames();});
+  search.closest('details').addEventListener('toggle',()=>{
+    if(!search.closest('details').open && search.value) {
+      search.value='';rebuild(side,el('project-'+side).value);fullNames();
+    }
+  });
+  el('project-'+side).addEventListener('change',show);
+}
+placeSelect.addEventListener('change',show);
+
+const widget=el('widget');
+function sendSize() {
+  if(window.parent!==window) {
+    window.parent.postMessage({type:'beijing-youth-housing:compare-resize',
+      height:Math.ceil(widget.getBoundingClientRect().height)+2},'*');
+  }
+}
+window.addEventListener('message',event=>{
+  if(event.source===window.parent && event.data?.type==='beijing-youth-housing:compare-measure') sendSize();
+});
+let pending=false;
+const redraw=()=>{
+  if(pending) return;
+  pending=true;
+  requestAnimationFrame(()=>{pending=false;charts();fullNames();sendSize();});
+};
+new ResizeObserver(redraw).observe(widget);
+window.addEventListener('load',redraw);
+show();
+sendSize();
+</script>
+</body>
+</html>

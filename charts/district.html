@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>区位还是距离？北京青年保障房租金分布（2026）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #F6F7F9; color: #1F2329;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 18px 40px; }
+  .card {
+    background: #fff; border: 0.5px solid #E5E8ED; border-radius: 14px;
+    padding: 8px 10px 4px; position: relative;
+  }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 2px 0; }
+  button {
+    font: inherit; font-size: 13px; padding: 7px 14px; color: #1F2329; background: #fff;
+    border: 0.5px solid #D8DCE3; border-radius: 8px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  button:hover { background: #F4F6F9; border-color: #C3C9D3; }
+  button.primary { background: #1F2329; color: #fff; border-color: #1F2329; }
+  button.primary:hover { background: #34393F; }
+  label.chk { font-size: 13px; color: #4B5158; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; cursor: pointer; user-select: none; }
+  .spacer { flex: 1; }
+  svg { display: block; width: 100%; height: auto; }
+  .tip {
+    position: absolute; pointer-events: none; opacity: 0;
+    transform: translate(-50%, -100%) translateY(-12px);
+    background: rgba(255,255,255,.98); border: 0.5px solid #E1E5EB;
+    box-shadow: 0 6px 20px rgba(20,26,38,.10);
+    border-radius: 10px; padding: 10px 12px; min-width: 176px; max-width: 250px;
+    transition: opacity .12s; font-size: 12px; line-height: 1.55; z-index: 5;
+  }
+  .tip .nm { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .tip .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 20px; margin-bottom: 5px; }
+  .tip .rw { display: flex; justify-content: space-between; gap: 14px; color: #5F666F; }
+  .tip .rw b { font-weight: 500; color: #1F2329; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <svg id="chart" viewBox="0 0 1160 764" role="img" aria-label="按行政区着色的租金与地铁距离气泡图，右侧为各区租金区间对照"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="bar">
+    <button class="primary" id="play">播放</button>
+    <label class="chk"><input type="checkbox" id="showLabels" checked> 显示标签</label>
+    <label class="chk"><input type="checkbox" id="showFit"> 显示距离趋势线</label>
+    <label class="chk"><input type="checkbox" id="showMean"> 显示各区均值横线</label>
+    <span class="spacer"></span>
+    <span class="hint" style="font-size:12px;color:#9AA1AB">点击右侧区名可只看该区</span>
+    <button id="png">导出 PNG</button>
+  </div>
+</div>
+
+<script>
+const DATA = [["燕保·双桥家园", 2.97, 42.0, 51.0, "公租房", "朝阳区"], ["怡景园", 0.93, 48.0, 20.0, "公租房", "朝阳区"], ["燕保·北焦家园", 0.89, 60.0, 303.0, "公租房", "朝阳区"], ["熙悦尚郡家园", 2.03, 65.0, 16.0, "公租房", "朝阳区"], ["燕保·汇鸿家园", 1.12, 48.0, 22.0, "公租房", "朝阳区"], ["燕保·百湾家园", 1.17, 70.0, 231.0, "公租房", "朝阳区"], ["燕保·马泉营家园", 1.3, 42.0, 57.0, "公租房", "朝阳区"], ["瑞湾家园", 2.0, 44.0, 48.0, "公租房", "朝阳区"], ["燕保·平乐园家园", 1.0, 97.7, 52.0, "公租房", "朝阳区"], ["燕保·高米店家园", 1.78, 38.0, 40.0, "公租房", "大兴区"], ["众美雅苑", 4.9, 30.0, 1.0, "公租房", "大兴区"], ["天宫院小区", 1.31, 40.0, 33.0, "公租房", "大兴区"], ["新源时代", 0.83, 40.0, 7.0, "公租房", "大兴区"], ["兴荣家园", 6.25, 30.0, 30.0, "公租房", "大兴区"], ["新城嘉园", 11.84, 24.0, 30.0, "公租房", "大兴区"], ["亦庄新城", 2.91, 35.0, 25.0, "公租房", "经开区"], ["怡景名苑", 2.58, 37.0, 70.0, "公租房", "经开区"], ["盛悦家园", 1.11, 44.0, 11.0, "公租房", "经开区"], ["燕保·台湖家园（西区）", 1.4, 39.0, 84.0, "公租房", "通州区"], ["北汽顺通路（顺通家园）", 2.79, 35.0, 50.0, "公租房", "顺义区"], ["双裕南小街1号院", 1.9, 38.0, 50.0, "公租房", "顺义区"], ["凯睿家园", 4.53, 46.0, 90.0, "公租房", "顺义区"], ["板桥北街1号院", 12.31, 23.0, 30.0, "公租房", "顺义区"], ["鑫牛南路2号院", 12.24, 20.0, 30.0, "公租房", "顺义区"], ["顺兴街17号院", 6.96, 26.0, 50.0, "公租房", "顺义区"], ["慧谷嘉园", 32.14, 16.0, 30.0, "公租房", "平谷区"], ["远山嘉园", 37.06, 18.0, 24.0, "公租房", "平谷区"], ["京铁和园", 0.93, 60.0, 3.0, "公租房", "西城区"], ["彩虹家园", 4.01, 50.0, 32.0, "公租房", "丰台区"], ["同馨家园", 1.98, 50.0, 43.0, "公租房", "丰台区"], ["阅园四区", 3.49, 51.0, 35.0, "公租房", "丰台区"], ["燕保·银地家园", 1.85, 46.0, 60.0, "公租房", "丰台区"], ["燕保·郭公庄家园（北区）", 0.52, 50.0, 106.0, "公租房", "丰台区"], ["燕保·郭公庄家园（南区）", 1.58, 50.0, 310.0, "公租房", "丰台区"], ["燕保·郭公庄家园（南区）（剩余地块）", 1.24, 56.0, 60.0, "公租房", "丰台区"], ["康润家园", 3.48, 46.0, 213.0, "公租房", "丰台区"], ["燕保·琢玉园", 1.21, 72.0, 21.0, "公租房", "丰台区"], ["保利芳园", 4.6, 36.0, 15.0, "公租房", "昌平区"], ["溪城家园", 3.1, 47.0, 26.0, "公租房", "昌平区"], ["悦府家园", 0.36, 48.0, 50.0, "公租房", "昌平区"], ["睿府嘉园", 1.09, 36.0, 10.0, "公租房", "房山区"], ["乐活雅苑", 1.82, 20.0, 20.0, "公租房", "房山区"], ["紫欣苑", 1.47, 24.0, 40.0, "公租房", "房山区"], ["燕保·大学城家园", 1.06, 33.0, 11.0, "公租房", "房山区"], ["佳和家苑", 2.13, 30.0, 5.0, "公租房", "房山区"], ["良乡良才路项目", 6.38, 22.0, 10.0, "公租房", "房山区"], ["天资华府", 2.92, 38.0, 10.0, "公租房", "房山区"], ["朗悦嘉园", 1.58, 35.0, 5.0, "公租房", "房山区"], ["安盛家园", 2.43, 36.0, 10.0, "公租房", "房山区"], ["青春天著佳苑", 0.5, 36.0, 5.0, "公租房", "房山区"], ["富禧良嘉园", 2.84, 32.0, 20.0, "公租房", "房山区"], ["燕保·阜盛家园", 2.59, 33.0, 295.0, "公租房", "房山区"], ["稻田公租房", 0.44, 38.0, 20.0, "公租房", "房山区"], ["领峰四季园", 2.43, 33.0, 30.0, "公租房", "房山区"], ["清苑嘉园", 2.06, 36.0, 15.0, "公租房", "房山区"], ["燕保·景贤园", 5.29, 72.0, 30.0, "保租房", "石景山区"], ["埝坛华庭", 1.73, 37.8, 25.0, "保租房", "大兴区"], ["福兴雅苑", 1.25, 38.0, 25.0, "保租房", "大兴区"], ["金鼎欣盛", 5.84, 37.5, 50.0, "保租房", "大兴区"], ["稻田保租房", 1.15, 38.0, 30.0, "保租房", "房山区"], ["杨庄子", 1.29, 38.0, 8.0, "保租房", "房山区"], ["张家场", 1.92, 38.0, 3.0, "保租房", "房山区"], ["军留庄", 1.11, 38.0, 12.0, "保租房", "房山区"], ["联合社区", 0.95, 38.0, 3.0, "保租房", "房山区"]];
+
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('chart');
+const tip = document.getElementById('tip');
+
+const P = { L: 80, R: 752, T: 104, B: 596 };
+const X0 = 0, X1 = 38, Y0 = 15, Y1 = 100;
+const sx = d => P.L + (d - X0) / (X1 - X0) * (P.R - P.L);
+const sy = v => P.B - (v - Y0) / (Y1 - Y0) * (P.B - P.T);
+
+const LAD = { x0: 872, x1: 1122, top: 150, step: 40 };
+const rs = v => LAD.x0 + (v - Y0) / (Y1 - Y0) * (LAD.x1 - LAD.x0);
+
+const COLORS = {
+  '朝阳区': '#2C7FB8', '丰台区': '#1F9E8B', '房山区': '#9B59B6', '大兴区': '#E3A03C',
+  '顺义区': '#D96A8E', '昌平区': '#7FA93C', '经开区': '#7C8FA6', '通州区': '#4E9AA8',
+  '西城区': '#C0392B', '石景山区': '#8D6E4F', '平谷区': '#E2703A'
+};
+
+function el(tag, attr, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attr) n.setAttribute(k, attr[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function hexA(hex, a) {
+  const v = hex.replace('#', '');
+  return `rgba(${parseInt(v.slice(0,2),16)},${parseInt(v.slice(2,4),16)},${parseInt(v.slice(4,6),16)},${a})`;
+}
+
+/* ---------- 分区统计 ---------- */
+const dStat = [...new Set(DATA.map(d => d[5]))].map(name => {
+  const v = DATA.filter(d => d[5] === name);
+  const rents = v.map(d => d[2]).slice().sort((a, b) => a - b);
+  const mid = rents.length % 2 ? rents[(rents.length - 1) / 2] : (rents[rents.length / 2 - 1] + rents[rents.length / 2]) / 2;
+  return {
+    name, color: COLORS[name] || '#8A929E', n: v.length,
+    min: rents[0], max: rents[rents.length - 1], med: mid,
+    mean: rents.reduce((a, b) => a + b, 0) / rents.length,
+    units: v.reduce((a, d) => a + d[3], 0)
+  };
+}).sort((a, b) => b.med - a.med);
+
+/* ---------- 背景 ---------- */
+el('rect', { x: 0, y: 0, width: 1160, height: 764, fill: '#FFFFFF' }, svg);
+const gGrid = el('g', {}, svg);
+
+for (let v = 20; v <= 100; v += 10) {
+  const y = sy(v);
+  el('line', { x1: P.L, y1: y, x2: P.R, y2: y, stroke: '#EEF0F4', 'stroke-width': 1 }, gGrid);
+  el('text', { x: P.L - 12, y: y + 4, 'font-size': 11.5, fill: '#98A0AA', 'text-anchor': 'end' }, gGrid).textContent = v;
+}
+for (let d = 0; d <= 35; d += 5) {
+  const x = sx(d);
+  el('line', { x1: x, y1: P.T, x2: x, y2: P.B, stroke: '#F5F6F8', 'stroke-width': 1 }, gGrid);
+  el('text', { x: x, y: P.B + 22, 'font-size': 11.5, fill: '#98A0AA', 'text-anchor': 'middle' }, gGrid).textContent = d;
+}
+el('line', { x1: P.L, y1: P.B, x2: P.R, y2: P.B, stroke: '#D9DEE6', 'stroke-width': 1 }, gGrid);
+el('line', { x1: P.L, y1: P.T, x2: P.L, y2: P.B, stroke: '#D9DEE6', 'stroke-width': 1 }, gGrid);
+
+el('text', {
+  x: (P.L + P.R) / 2, y: (P.T + P.B) / 2 + 82,
+  'font-size': 232, 'font-weight': 600, fill: '#F5F7FA',
+  'text-anchor': 'middle', 'letter-spacing': -8
+}, svg).textContent = '2026';
+
+/* ---------- 标题 ---------- */
+el('text', { x: P.L - 24, y: 42, 'font-size': 20, 'font-weight': 500, fill: '#1F2329' }, svg)
+  .textContent = '区位还是距离：租金到底由什么决定';
+el('text', { x: P.L - 24, y: 68, 'font-size': 12.5, fill: '#8C939D' }, svg)
+  .textContent = '北京青年保障房 64 个项目 · 2026 年 · 颜色 = 行政区，气泡大小 = 房源套数';
+el('text', { x: P.R, y: 42, 'font-size': 12, fill: '#98A0AA', 'text-anchor': 'end' }, svg)
+  .textContent = '仅"区"解释 63% 租金方差   仅"距离"解释 19%';
+
+/* ---------- 距离趋势线（可开关） ---------- */
+const gFit = el('g', { opacity: 0 }, svg);
+const fit = (() => {
+  const n = DATA.length;
+  const xs = DATA.map(d => d[1]), ys = DATA.map(d => d[2]);
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  return { b: sxy / sxx, a: my - (sxy / sxx) * mx };
+})();
+{
+  const dEnd = Math.min((Y0 + 0.9 - fit.a) / fit.b, X1 - 1);
+  el('line', {
+    x1: sx(X0 + 0.2), y1: sy(fit.a + fit.b * (X0 + 0.2)),
+    x2: sx(dEnd), y2: sy(fit.a + fit.b * dEnd),
+    stroke: '#8A929E', 'stroke-width': 1.5, 'stroke-dasharray': '7 5'
+  }, gFit);
+  el('text', { x: sx(dEnd) - 4, y: sy(fit.a + fit.b * dEnd) - 9, 'font-size': 10.5, fill: '#A2A9B3', 'text-anchor': 'end' }, gFit)
+    .textContent = '全体拟合 r = −0.43';
+}
+
+/* ---------- 各区均值横线（可开关） ---------- */
+const gMean = el('g', { opacity: 0 }, svg);
+dStat.forEach(s => {
+  const y = sy(s.mean);
+  el('line', {
+    x1: P.L + 2, x2: P.R, y1: y, y2: y,
+    stroke: s.color, 'stroke-width': 1, 'stroke-dasharray': '3 6', opacity: .45
+  }, gMean);
+  el('text', { x: P.R - 4, y: y - 5, 'font-size': 10, fill: hexA(s.color, .85), 'text-anchor': 'end' }, gMean)
+    .textContent = s.name.replace('区', '') + ' 均 ' + s.mean.toFixed(0);
+});
+
+/* ---------- 气泡 ---------- */
+const gBub = el('g', {}, svg);
+const gLab = el('g', { 'pointer-events': 'none' }, svg);
+const maxU = Math.max(...DATA.map(d => d[3]));
+
+const items = DATA.map(([name, dist, rent, units, type, district]) => {
+  const cx = sx(dist), cy = sy(rent);
+  const r = 3 + 11 * Math.sqrt(units / maxU);
+  const col = COLORS[district] || '#8A929E';
+  const g = el('g', { transform: `translate(${cx},${cy}) scale(0)` }, gBub);
+  el('circle', {
+    r, fill: col, 'fill-opacity': .72, stroke: hexA(col, .75), 'stroke-width': 1.1
+  }, g);
+  el('circle', { r: Math.max(r, 10), fill: 'transparent', style: 'cursor:pointer' }, g);
+  return { name, dist, rent, units, type, district, cx, cy, r, g, color: col,
+           di: dStat.findIndex(s => s.name === district) };
+});
+
+/* ---------- 标签（6 个重点 + 大套数，防重叠） ---------- */
+const FOCUS = ['燕保·平乐园家园','燕保·百湾家园','燕保·阜盛家园','紫欣苑','慧谷嘉园','远山嘉园'];
+const overlaps = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+const labSet = new Set();
+const labPos = {};
+const placed = [];
+const cand = items.slice().sort((a, b) => {
+  const fa = FOCUS.includes(a.name) ? 1 : 0, fb = FOCUS.includes(b.name) ? 1 : 0;
+  return fb - fa || b.units - a.units;
+});
+for (const it of cand) {
+  const isFocus = FOCUS.includes(it.name);
+  if (!isFocus && labSet.size > 12) continue;
+  const w = it.name.length * 11 + 12, h = 18;
+  let box = [it.cx + it.r + 6, it.cy - h / 2, it.cx + it.r + 6 + w, it.cy + h / 2];
+  if (box[2] > P.R - 6) box = [it.cx - it.r - 6 - w, it.cy - h / 2, it.cx - it.r - 6, it.cy + h / 2];
+  if (box[0] < P.L + 2 || box[2] > P.R - 2 || box[1] < P.T - 2 || box[3] > P.B + 8) continue;
+  if (placed.some(b => overlaps(box, b))) continue;
+  placed.push(box);
+  labSet.add(it.name);
+  labPos[it.name] = [box[0] + 5, box[1] + 13];
+}
+items.forEach(it => {
+  const pos = labPos[it.name];
+  const g = el('g', { opacity: 0 }, gLab);
+  if (pos) {
+    el('rect', {
+      x: pos[0] - 5, y: pos[1] - 12.5, width: it.name.length * 11 + 10, height: 18,
+      rx: 4, fill: '#FFFFFF', 'fill-opacity': .92, stroke: '#DDE2E9', 'stroke-width': .8
+    }, g);
+  }
+  const t = el('text', {
+    x: pos ? pos[0] : it.cx + it.r + 4, y: pos ? pos[1] : it.cy + 3.6,
+    'font-size': 11, fill: '#3A4048'
+  }, g);
+  t.textContent = it.name;
+  it.label = g;
+  it.labelPos = pos;
+});
+
+/* ---------- 右侧：各区租金区间 ---------- */
+const gLad = el('g', {}, svg);
+el('text', { x: 866, y: 108, 'font-size': 13, 'font-weight': 500, fill: '#1F2329', 'text-anchor': 'end' }, svg)
+  .textContent = '各行政区租金区间（元/㎡·月）';
+el('text', { x: 866, y: 126, 'font-size': 11, fill: '#9AA1AB', 'text-anchor': 'end' }, svg)
+  .textContent = '按中位数排序 · 竖线为区间，圆点为中位数';
+
+for (let v = 20; v <= 100; v += 20) {
+  const x = rs(v);
+  el('line', { x1: x, y1: 138, x2: x, y2: LAD.top + dStat.length * LAD.step - 14, stroke: '#F1F3F6', 'stroke-width': 1 }, gLad);
+  el('text', { x, y: LAD.top + dStat.length * LAD.step + 4, 'font-size': 10, fill: '#AEB4BD', 'text-anchor': 'middle' }, gLad).textContent = v;
+}
+
+dStat.forEach((s, i) => {
+  const cy = LAD.top + i * LAD.step + 6;
+  const g = el('g', { style: 'cursor:pointer' }, gLad);
+  el('rect', { x: 790, y: cy - 15, width: 346, height: 30, fill: 'transparent' }, g);
+  const nm = el('text', { x: 812, y: cy + 4, 'font-size': 12, fill: '#4B5158' }, g);
+  nm.textContent = s.name;
+  el('text', { x: 812 + s.name.length * 12 + 6, y: cy + 4, 'font-size': 10, fill: '#AEB4BD' }, g).textContent = s.n;
+  el('line', { x1: rs(s.min), y1: cy, x2: rs(s.max), y2: cy, stroke: hexA(s.color, .45), 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
+  el('line', { x1: rs(s.min), y1: cy - 5, x2: rs(s.min), y2: cy + 5, stroke: hexA(s.color, .7), 'stroke-width': 1.4 }, g);
+  el('line', { x1: rs(s.max), y1: cy - 5, x2: rs(s.max), y2: cy + 5, stroke: hexA(s.color, .7), 'stroke-width': 1.4 }, g);
+  el('circle', { cx: rs(s.med), cy, r: 5, fill: s.color, stroke: '#fff', 'stroke-width': 1.6 }, g);
+  s.row = g;
+  s.rowY = cy;
+  g.addEventListener('pointerenter', () => { hoverDistrict = i; paint(); });
+  g.addEventListener('pointerleave', () => { hoverDistrict = -1; paint(); });
+  g.addEventListener('click', e => {
+    e.stopPropagation();
+    isolate = (isolate === i) ? -1 : i;
+    paint();
+  });
+});
+
+/* ---------- 轴标题与注释 ---------- */
+el('text', { x: (P.L + P.R) / 2, y: 636, 'font-size': 13, fill: '#4B5158', 'text-anchor': 'middle' }, svg)
+  .textContent = '到最近地铁站的骑行距离（km）';
+el('text', {
+  transform: `translate(30,${(P.T + P.B) / 2}) rotate(-90)`,
+  'font-size': 13, fill: '#4B5158', 'text-anchor': 'middle'
+}, svg).textContent = '租金（元/㎡·月）';
+
+el('line', { x1: P.L - 24, y1: 664, x2: 1130, y2: 664, stroke: '#EDF0F4', 'stroke-width': 1 }, svg);
+el('text', { x: P.L - 24, y: 684, 'font-size': 11.5, fill: '#4B5158' }, svg)
+  .textContent = '读图：纵轴方向，同一距离上租金能差一倍——0–2 km 内房山平均 34 元、大兴 39 元，丰台 54 元、朝阳 61 元、西城 60 元；横轴方向，同一区内部随距离下降的幅度却很小。';
+el('text', { x: P.L - 24, y: 703, 'font-size': 11.5, fill: '#4B5158' }, svg)
+  .textContent = '结论：租金首先是一条"区"的水位线（仅区即解释 63% 方差，p < 0.001），距离只是水位线之上的微调（再加入距离仅多解释 7 个百分点，斜率 −1.8 元/㎡·月·km）。';
+el('text', { x: P.L - 24, y: 736, 'font-size': 11, fill: '#AAB0BA' }, svg)
+  .textContent = '数据：北京青年配租 2026 年房源表（64 个项目）· 距离为项目点到最近运营地铁站骑行距离 · 石景山/西城/通州仅 1 个项目，其"区效应"仅供参考';
+
+/* ---------- 状态与交互 ---------- */
+let hoverDistrict = -1, isolate = -1, labelsOn = true, playing = false;
+
+function paint() {
+  items.forEach(it => {
+    const active = hoverDistrict === it.di || isolate === it.di;
+    let op = .72;
+    if (isolate >= 0) op = it.di === isolate ? .95 : .07;
+    else if (hoverDistrict >= 0) op = it.di === hoverDistrict ? 1 : .12;
+    it.g.style.transition = 'opacity .18s';
+    it.g.style.opacity = op;
+    if (!playing && it.appeared) {
+      it.g.setAttribute('transform', `translate(${it.cx},${it.cy}) scale(${active ? 1.12 : 1})`);
+    }
+    const showLab = labelsOn && it.labelPos && (
+      (isolate < 0 && hoverDistrict < 0) || active
+    );
+    it.label.style.opacity = showLab ? 1 : 0;
+    it.label.style.transition = 'opacity .15s';
+  });
+  dStat.forEach((s, i) => {
+    const on = isolate === i || hoverDistrict === i;
+    s.row.style.transition = 'opacity .18s';
+    s.row.style.opacity = (isolate >= 0 && isolate !== i) ? .3 : (hoverDistrict >= 0 && !on ? .45 : 1);
+  });
+}
+
+items.forEach((it, i) => {
+  const hit = it.g.lastChild;
+  hit.addEventListener('pointerenter', e => { hoveredBub = i; hoverDistrict = it.di; paint(); showTip(it, e); });
+  hit.addEventListener('pointermove', e => { if (hoveredBub === i) showTip(it, e); });
+  hit.addEventListener('pointerleave', () => { hoveredBub = -1; hoverDistrict = -1; paint(); tip.style.opacity = 0; });
+});
+let hoveredBub = -1;
+
+function showTip(it, e) {
+  const c = it.color;
+  tip.innerHTML =
+    `<div class="nm">${it.name}</div>` +
+    `<span class="tag" style="background:${hexA(c, .12)};color:${c}">${it.district} · ${it.type}</span>` +
+    `<div class="rw"><span>到地铁站</span><b>${it.dist.toFixed(2)} km</b></div>` +
+    `<div class="rw"><span>租金</span><b>${it.rent} 元/㎡·月</b></div>` +
+    `<div class="rw"><span>房源套数</span><b>${it.units} 套</b></div>`;
+  const card = svg.parentElement.getBoundingClientRect();
+  const box = svg.getBoundingClientRect();
+  const k = box.width / 1160;
+  const x = (box.left - card.left) + it.cx * k;
+  const y = (box.top - card.top) + it.cy * k;
+  const w = card.width;
+  tip.style.left = Math.min(Math.max(x, 100), w - 100) + 'px';
+  tip.style.top = Math.max(y, 108) + 'px';
+  tip.style.opacity = 1;
+}
+
+svg.addEventListener('click', () => {
+  if (isolate >= 0) { isolate = -1; paint(); }
+});
+
+/* ---------- 入场动画：按区依次浮现（低租金区先，高租金区后） ---------- */
+const order = dStat.map(s => s.name).reverse();
+const DUR = 3400;
+let raf = 0, t0 = 0;
+
+function frame(now) {
+  const p = Math.min((now - t0) / DUR, 1);
+  items.forEach(it => {
+    const gi = order.indexOf(it.district);
+    const start = gi / order.length * .72;
+    const u = (p - start) / .22;
+    if (u <= 0) { it.g.setAttribute('transform', `translate(${it.cx},${it.cy}) scale(0)`); it.appeared = false; return; }
+    const e = 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+    it.g.setAttribute('transform', `translate(${it.cx},${it.cy}) scale(${Math.min(e, 1.1)})`);
+    it.appeared = true;
+  });
+  if (p < 1) raf = requestAnimationFrame(frame);
+  else { playing = false; paint(); }
+}
+
+function play() {
+  cancelAnimationFrame(raf);
+  items.forEach(it => { it.appeared = false; });
+  playing = true; t0 = performance.now();
+  raf = requestAnimationFrame(frame);
+  document.getElementById('play').textContent = '重播';
+}
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('showLabels').addEventListener('change', e => { labelsOn = e.target.checked; paint(); });
+document.getElementById('showFit').addEventListener('change', e => {
+  gFit.setAttribute('opacity', e.target.checked ? 1 : 0);
+});
+document.getElementById('showMean').addEventListener('change', e => {
+  gMean.setAttribute('opacity', e.target.checked ? 1 : 0);
+});
+
+/* ---------- 导出 PNG ---------- */
+document.getElementById('png').addEventListener('click', () => {
+  try {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('width', 2320);
+    clone.setAttribute('height', 1528);
+    clone.setAttribute('xmlns', NS);
+    const data = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width = 2320; cv.height = 1528;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 2320, 1528);
+      ctx.drawImage(img, 0, 0, 2320, 1528);
+      const a = document.createElement('a');
+      a.download = '区位与租金分布.png';
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  } catch (err) {
+    alert('导出失败，可改用截图：' + err.message);
+  }
+});
+
+paint();
+play();
+</script>
+</body>
+</html>
