@@ -110,7 +110,7 @@ el('text', { x: 40, y: 42, 'font-size': 20, 'font-weight': 500, fill: '#1F2329' 
 el('text', { x: 40, y: 66, 'font-size': 12.5, fill: '#8C939D' }, svg)
   .textContent = '按项目房源套数加权的区级平均公告单价，单位为元/建筑平方米·月';
 el('text', { x: 960, y: 42, 'font-size': 12, fill: '#98A0AA', 'text-anchor': 'end' }, svg)
-  .textContent = '最高 石景山 72.0   ·   最低 平谷 16.9   ·   相差 4.3 倍';
+  .textContent = '朝阳 61.42（第 2）  ·  平谷 16.89  ·  约 3.64 倍';
 el('text', { x: 960, y: 66, 'font-size': 12, fill: '#98A0AA', 'text-anchor': 'end' }, svg)
   .textContent = '14 区中位数 ' + median.toFixed(1);
 
@@ -150,7 +150,7 @@ el('line', { x1: 40, y1: 700, x2: 960, y2: 700, stroke: '#EDF0F4', 'stroke-width
 el('text', { x: 40, y: 720, 'font-size': 11.5, fill: '#4B5158' }, svg)
   .textContent = '读法：条形长度 = 加权平均公告单价。石景山 72.0、朝阳 61.4、西城 60.0、怀柔 59.0 为第一梯队；丰台 49.7 以下骤降至 30 元档，梯队之间几乎不连续。';
 el('text', { x: 40, y: 738, 'font-size': 11.5, fill: '#4B5158' }, svg)
-  .textContent = '房山 32.6、密云 21.0、延庆 19.0、平谷 16.9 为最低一档，最高与最低相差 4.3 倍 —— 区位划定了租金的量级。';
+  .textContent = '朝阳区 9 个项目、800 套，占本批近四分之一；套数加权单价 61.42 元/㎡·月，排名第 2，约为平谷区（16.89 元/㎡·月）的 3.64 倍。';
 el('text', { x: 40, y: 760, 'font-size': 11, fill: '#AAB0BA' }, svg)
   .textContent = '数据：区位平均租金.xlsx（2026）· 加权口径为按各项目房源套数加权 · 怀柔/密云/延庆 3 区仅 1–2 个项目且无地铁，其均值波动较大';
 
