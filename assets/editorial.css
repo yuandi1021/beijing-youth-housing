@@ -1901,3 +1901,13 @@ sup.citation a.is-target{color:var(--sunset)}
   .homecoming__lastline p .hc-last-first{white-space:nowrap}
   .hc-last-br{display:inline}
 }
+
+/* 附录：小组分工 */
+.team-credit{margin:14px 0 4px;font:600 13px/1.5 var(--sans);color:var(--night)}
+.team-block{padding:10px 0;border-top:1px solid var(--paper-line)}
+.team-line{margin:0 0 5px;font:600 12.5px/1.4 var(--sans);color:var(--night)}
+.team-detail{margin:3px 0;font:400 13px/1.65 var(--font-editorial);color:var(--narrative-ink)}
+.team-detail strong{font-weight:600;color:var(--night)}
+.team-detail a{color:#1d5f5c;text-decoration:none;border-bottom:1px solid rgba(29,95,92,.35)}
+.team-detail a:hover{border-bottom-color:#1d5f5c}
+.team-copyright{margin:12px 0 0;font:400 12px/1.6 var(--sans);color:var(--paper-muted)}
